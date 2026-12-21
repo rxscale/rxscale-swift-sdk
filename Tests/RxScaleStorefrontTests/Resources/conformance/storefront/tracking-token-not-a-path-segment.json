@@ -1,0 +1,82 @@
+{
+  "scenario": "a tracking token that cannot be one path segment, or has a character outside visible ASCII, names no request: notFound without a request",
+  "kind": "client",
+  "storefront": {
+    "slug": "example-shop",
+    "publishableKey": "storefront-key-0001"
+  },
+  "steps": [
+    {
+      "call": "status",
+      "args": {
+        "trackingToken": "tracking/0001"
+      },
+      "result": {
+        "error": {
+          "case": "notFound"
+        }
+      }
+    },
+    {
+      "call": "status",
+      "args": {
+        "trackingToken": ".."
+      },
+      "result": {
+        "error": {
+          "case": "notFound"
+        }
+      }
+    },
+    {
+      "call": "status",
+      "args": {
+        "trackingToken": ""
+      },
+      "result": {
+        "error": {
+          "case": "notFound"
+        }
+      }
+    },
+    {
+      "call": "status",
+      "args": {
+        "trackingToken": "tracking token 0001"
+      },
+      "result": {
+        "error": {
+          "case": "notFound"
+        }
+      }
+    },
+    {
+      "call": "setDestinationPharmacyEmail",
+      "args": {
+        "trackingToken": "tracking/0001",
+        "email": "new-pharmacy@example.org"
+      },
+      "result": {
+        "error": {
+          "case": "notFound"
+        }
+      }
+    },
+    {
+      "call": "setDestinationPharmacyEmail",
+      "args": {
+        "trackingToken": "tracking\ntoken",
+        "email": "new-pharmacy@example.org"
+      },
+      "result": {
+        "error": {
+          "case": "notFound"
+        }
+      }
+    }
+  ],
+  "routes": {},
+  "expected": {
+    "requests": []
+  }
+}

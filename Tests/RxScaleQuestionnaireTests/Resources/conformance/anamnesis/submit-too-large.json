@@ -1,0 +1,56 @@
+{
+  "scenario": "a body larger than the server takes answers 413: validation with the server's one fixed message, which quotes nothing",
+  "kind": "client",
+  "steps": [
+    {
+      "call": "submit",
+      "args": {
+        "questionnaireId": "questionnaire-0001",
+        "data": {
+          "height_cm": 172,
+          "takes_medication": false,
+          "product": "product-0001"
+        }
+      },
+      "result": {
+        "error": {
+          "case": "validation",
+          "fields": {},
+          "messages": [
+            "Request body too large"
+          ]
+        }
+      }
+    }
+  ],
+  "routes": {
+    "POST /v4/anamnesis/questionnaires/questionnaire-0001/submissions": [
+      {
+        "status": 413,
+        "json": {
+          "error": "Request body too large"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v4/anamnesis/questionnaires/questionnaire-0001/submissions",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": null,
+          "Idempotency-Key": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "data": {
+            "height_cm": 172,
+            "takes_medication": false,
+            "product": "product-0001"
+          }
+        }
+      }
+    ]
+  }
+}

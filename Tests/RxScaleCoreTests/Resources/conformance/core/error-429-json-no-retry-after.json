@@ -1,0 +1,24 @@
+{
+  "scenario": "429 without Retry-After maps to rateLimited with no retry time",
+  "kind": "error",
+  "responses": [
+    {
+      "status": 429,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {
+        "error": "Too many requests"
+      }
+    }
+  ],
+  "expected": {
+    "requests": 1,
+    "result": {
+      "error": {
+        "case": "rateLimited",
+        "retryAfter": null
+      }
+    }
+  }
+}

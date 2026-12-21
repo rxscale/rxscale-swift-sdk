@@ -1,0 +1,23 @@
+{
+  "scenario": "400 with a body that is not JSON maps to validation with no fields and no messages",
+  "kind": "error",
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8"
+      },
+      "text": "Bad Request"
+    }
+  ],
+  "expected": {
+    "requests": 1,
+    "result": {
+      "error": {
+        "case": "validation",
+        "fields": {},
+        "messages": []
+      }
+    }
+  }
+}

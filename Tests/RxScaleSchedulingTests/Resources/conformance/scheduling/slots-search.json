@@ -1,0 +1,94 @@
+{
+  "scenario": "a slot search sends every query field and decodes each slot, ignoring fields it does not know",
+  "kind": "client",
+  "steps": [
+    {
+      "call": "searchSlots",
+      "args": {
+        "query": {
+          "shopUid": "shop-0001",
+          "appointmentTypeUid": "appointment-type-0001",
+          "from": 1800000000,
+          "to": 1800086400,
+          "doctorUid": "doctor-0001",
+          "timeZone": "Europe/Berlin"
+        }
+      },
+      "result": {
+        "value": [
+          {
+            "doctorUid": "doctor-0001",
+            "doctorName": "Dr. Jane Doe",
+            "appointmentTypeUid": "appointment-type-0001",
+            "start": 1800003600,
+            "end": 1800004500,
+            "durationMinutes": 15,
+            "timeZone": "Europe/Berlin"
+          },
+          {
+            "doctorUid": "doctor-0001",
+            "doctorName": "Dr. Jane Doe",
+            "appointmentTypeUid": "appointment-type-0001",
+            "start": 1800004500,
+            "end": 1800005400,
+            "durationMinutes": 15,
+            "timeZone": "Europe/Berlin"
+          }
+        ]
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/scheduling/slots/search": [
+      {
+        "status": 200,
+        "json": {
+          "slots": [
+            {
+              "doctor_uid": "doctor-0001",
+              "doctor_name": "Dr. Jane Doe",
+              "appointment_type_uid": "appointment-type-0001",
+              "start_date": 1800003600,
+              "end_date": 1800004500,
+              "duration_minutes": 15,
+              "timezone": "Europe/Berlin",
+              "start_local": "2027-01-15T10:00:00+01:00",
+              "end_local": "2027-01-15T10:15:00+01:00"
+            },
+            {
+              "doctor_uid": "doctor-0001",
+              "doctor_name": "Dr. Jane Doe",
+              "appointment_type_uid": "appointment-type-0001",
+              "start_date": 1800004500,
+              "end_date": 1800005400,
+              "duration_minutes": 15,
+              "timezone": "Europe/Berlin",
+              "start_local": "2027-01-15T10:15:00+01:00",
+              "end_local": "2027-01-15T10:30:00+01:00",
+              "room_hint": "ignored"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/scheduling/slots/search",
+        "bookingToken": false,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "shop_uid": "shop-0001",
+          "appointment_type_uid": "appointment-type-0001",
+          "from": 1800000000,
+          "to": 1800086400,
+          "doctor_uid": "doctor-0001",
+          "timezone": "Europe/Berlin"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "scenario": "send posts the text with a client_message_uuid the SDK made (also its Idempotency-Key) and returns the message as the API answered it",
+  "kind": "client",
+  "jwts": {
+    "session": {
+      "exp": 4102444800,
+      "iat": 1800000000,
+      "conversation_uid": "conversation-0001"
+    }
+  },
+  "invites": [
+    {
+      "token": "invite-0001"
+    }
+  ],
+  "steps": [
+    {
+      "call": "send",
+      "args": {
+        "conversationUid": "conversation-0001",
+        "text": "Thank you, see you tomorrow."
+      },
+      "result": {
+        "value": {
+          "uid": "message-0005",
+          "sequenceNumber": 5,
+          "sender": "patient",
+          "body": "Thank you, see you tomorrow.",
+          "isDeleted": false,
+          "createdAt": 1800000300,
+          "clientMessageUuid": "<uuid:a>",
+          "delivery": "sent"
+        }
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/patient/chat/token/redeem": [
+      {
+        "status": 200,
+        "json": {
+          "session_token": "$jwt:session",
+          "conversation_uid": "conversation-0001"
+        }
+      }
+    ],
+    "POST /v1/patient/chat/conversations/conversation-0001/messages": [
+      {
+        "status": 201,
+        "json": {
+          "uid": "message-0005",
+          "sequence_number": 5,
+          "client_message_uuid": "$request:client_message_uuid",
+          "created_at": 1800000300
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/patient/chat/token/redeem",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "token": "invite-0001"
+        }
+      },
+      {
+        "route": "POST /v1/patient/chat/conversations/conversation-0001/messages",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": "Bearer $jwt:session",
+          "Idempotency-Key": "<uuid:a>",
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "client_message_uuid": "<uuid:a>",
+          "body": "Thank you, see you tomorrow."
+        }
+      }
+    ],
+    "chatTokenProviderCalls": [
+      "conversation-0001"
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "scenario": "GET is retried at most twice, waiting 0.5 s then 1 s, and then fails with server",
+  "kind": "retry",
+  "responses": [
+    {
+      "status": 503,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {
+        "error": "Service unavailable"
+      }
+    },
+    {
+      "status": 503,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {
+        "error": "Service unavailable"
+      }
+    },
+    {
+      "status": 503,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {
+        "error": "Service unavailable"
+      }
+    }
+  ],
+  "expected": {
+    "requests": 3,
+    "backoff": [
+      0.5,
+      1.0
+    ],
+    "result": {
+      "error": {
+        "case": "server",
+        "status": 503
+      }
+    }
+  }
+}

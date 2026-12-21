@@ -1,0 +1,27 @@
+{
+  "scenario": "400 with a message string maps to validation with that one message",
+  "kind": "error",
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {
+        "error": "Bad request"
+      }
+    }
+  ],
+  "expected": {
+    "requests": 1,
+    "result": {
+      "error": {
+        "case": "validation",
+        "fields": {},
+        "messages": [
+          "Bad request"
+        ]
+      }
+    }
+  }
+}

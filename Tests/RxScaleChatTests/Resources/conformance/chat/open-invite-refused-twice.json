@@ -1,0 +1,88 @@
+{
+  "scenario": "when the API refuses the second invite too, open fails with unauthorized and the provider is not asked a third time",
+  "kind": "client",
+  "invites": [
+    {
+      "token": "invite-0001"
+    },
+    {
+      "token": "invite-0002"
+    }
+  ],
+  "steps": [
+    {
+      "call": "open",
+      "args": {
+        "conversationUid": "conversation-0001"
+      },
+      "result": {
+        "error": {
+          "case": "unauthorized",
+          "code": null
+        }
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/patient/chat/token/redeem": [
+      {
+        "status": 400,
+        "json": {
+          "error": "Invalid token"
+        }
+      },
+      {
+        "status": 400,
+        "json": {
+          "error": "Invalid token"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/patient/chat/token/redeem",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "token": "invite-0001"
+        }
+      },
+      {
+        "route": "POST /v1/patient/chat/token/redeem",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "token": "invite-0002"
+        }
+      }
+    ],
+    "chatTokenProviderCalls": [
+      "conversation-0001",
+      "conversation-0001"
+    ],
+    "events": [
+      {
+        "name": "chat_invite_refused",
+        "level": "warning",
+        "attributes": {
+          "attempt": "1"
+        }
+      },
+      {
+        "name": "chat_invite_refused",
+        "level": "warning",
+        "attributes": {
+          "attempt": "2"
+        }
+      }
+    ]
+  }
+}

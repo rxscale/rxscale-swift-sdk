@@ -1,0 +1,120 @@
+{
+  "scenario": "a request without a pharmacy address, or whose address can no longer change, says so; a change value this SDK does not know cannot change",
+  "kind": "client",
+  "storefront": {
+    "slug": "example-shop",
+    "publishableKey": "storefront-key-0001"
+  },
+  "steps": [
+    {
+      "call": "status",
+      "args": {
+        "trackingToken": "tracking-token-0001"
+      },
+      "result": {
+        "value": {
+          "status": "awaitingPayment",
+          "submittedAt": 1800000000,
+          "destination": {
+            "pharmacyEmail": null,
+            "canChange": true
+          }
+        }
+      }
+    },
+    {
+      "call": "status",
+      "args": {
+        "trackingToken": "tracking-token-0001"
+      },
+      "result": {
+        "value": {
+          "status": "signed",
+          "submittedAt": 1800000000,
+          "destination": {
+            "pharmacyEmail": "pharmacy@example.org",
+            "canChange": false
+          }
+        }
+      }
+    },
+    {
+      "call": "status",
+      "args": {
+        "trackingToken": "tracking-token-0001"
+      },
+      "result": {
+        "value": {
+          "status": "signed",
+          "submittedAt": 1800000000,
+          "destination": {
+            "pharmacyEmail": "pharmacy@example.org",
+            "canChange": false
+          }
+        }
+      }
+    }
+  ],
+  "routes": {
+    "GET /v1/storefront/example-shop/requests/tracking-token-0001": [
+      {
+        "status": 200,
+        "json": {
+          "status": "awaiting_payment",
+          "submitted_at": 1800000000,
+          "destination_pharmacy_email": null,
+          "change": "allowed"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "status": "signed",
+          "submitted_at": 1800000000,
+          "destination_pharmacy_email": "pharmacy@example.org",
+          "change": "blocked_expired"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "status": "signed",
+          "submitted_at": 1800000000,
+          "destination_pharmacy_email": "pharmacy@example.org",
+          "change": "ask_the_pharmacy"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "GET /v1/storefront/example-shop/requests/tracking-token-0001",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null
+        }
+      },
+      {
+        "route": "GET /v1/storefront/example-shop/requests/tracking-token-0001",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null
+        }
+      },
+      {
+        "route": "GET /v1/storefront/example-shop/requests/tracking-token-0001",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null
+        }
+      }
+    ]
+  }
+}

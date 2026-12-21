@@ -1,0 +1,32 @@
+{
+  "scenario": "a window that does not end after it starts is refused without a request",
+  "kind": "client",
+  "steps": [
+    {
+      "call": "searchSlots",
+      "args": {
+        "query": {
+          "shopUid": "shop-0001",
+          "appointmentTypeUid": "appointment-type-0001",
+          "from": 1800000000,
+          "to": 1800000000
+        }
+      },
+      "result": {
+        "error": {
+          "case": "validation",
+          "fields": {
+            "to": [
+              "Slot search 'to' must be after 'from'."
+            ]
+          },
+          "messages": []
+        }
+      }
+    }
+  ],
+  "routes": {},
+  "expected": {
+    "requests": []
+  }
+}

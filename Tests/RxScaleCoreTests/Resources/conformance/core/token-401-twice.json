@@ -1,0 +1,49 @@
+{
+  "scenario": "a second 401 after the refresh fails with unauthorized",
+  "kind": "token",
+  "tokens": [
+    {
+      "expiresIn": 600
+    },
+    {
+      "expiresIn": 600
+    }
+  ],
+  "responses": [
+    {
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {
+        "code": "invalid_token",
+        "description": "The token is invalid."
+      }
+    },
+    {
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {
+        "code": "invalid_token",
+        "description": "The token is invalid."
+      }
+    }
+  ],
+  "expected": {
+    "requests": 2,
+    "backoff": [],
+    "providerCalls": 2,
+    "sentTokens": [
+      0,
+      1
+    ],
+    "result": {
+      "error": {
+        "case": "unauthorized",
+        "code": "invalid_token"
+      }
+    }
+  }
+}

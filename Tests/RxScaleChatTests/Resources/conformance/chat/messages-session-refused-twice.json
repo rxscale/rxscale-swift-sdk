@@ -1,0 +1,130 @@
+{
+  "scenario": "a second 401 after the new session is the result: unauthorized with the route's code",
+  "kind": "client",
+  "jwts": {
+    "session": {
+      "exp": 4102444800,
+      "iat": 1800000000,
+      "conversation_uid": "conversation-0001"
+    },
+    "renewed": {
+      "exp": 4102444800,
+      "iat": 1800000600,
+      "conversation_uid": "conversation-0001"
+    }
+  },
+  "invites": [
+    {
+      "token": "invite-0001"
+    },
+    {
+      "token": "invite-0002"
+    }
+  ],
+  "steps": [
+    {
+      "call": "messages",
+      "args": {
+        "conversationUid": "conversation-0001"
+      },
+      "result": {
+        "error": {
+          "case": "unauthorized",
+          "code": "invalid_token"
+        }
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/patient/chat/token/redeem": [
+      {
+        "status": 200,
+        "json": {
+          "session_token": "$jwt:session",
+          "conversation_uid": "conversation-0001"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "session_token": "$jwt:renewed",
+          "conversation_uid": "conversation-0001"
+        }
+      }
+    ],
+    "GET /v1/patient/chat/conversations/conversation-0001/messages": [
+      {
+        "status": 401,
+        "json": {
+          "code": "invalid_token",
+          "description": "Invalid chat session token"
+        }
+      },
+      {
+        "status": 401,
+        "json": {
+          "code": "invalid_token",
+          "description": "Invalid chat session token"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/patient/chat/token/redeem",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "token": "invite-0001"
+        }
+      },
+      {
+        "route": "GET /v1/patient/chat/conversations/conversation-0001/messages",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": "Bearer $jwt:session"
+        },
+        "query": {
+          "limit": "100"
+        },
+        "text": ""
+      },
+      {
+        "route": "POST /v1/patient/chat/token/redeem",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "token": "invite-0002"
+        }
+      },
+      {
+        "route": "GET /v1/patient/chat/conversations/conversation-0001/messages",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": "Bearer $jwt:renewed"
+        },
+        "query": {
+          "limit": "100"
+        },
+        "text": ""
+      }
+    ],
+    "chatTokenProviderCalls": [
+      "conversation-0001",
+      "conversation-0001"
+    ],
+    "events": [
+      {
+        "name": "chat_session_refused",
+        "level": "info"
+      }
+    ]
+  }
+}

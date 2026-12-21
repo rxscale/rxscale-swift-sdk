@@ -1,0 +1,68 @@
+{
+  "scenario": "status is a GET: it is read again after a 503",
+  "kind": "client",
+  "storefront": {
+    "slug": "example-shop",
+    "publishableKey": "storefront-key-0001"
+  },
+  "steps": [
+    {
+      "call": "status",
+      "args": {
+        "trackingToken": "tracking-token-0001"
+      },
+      "result": {
+        "value": {
+          "status": "inReview",
+          "submittedAt": 1800000000,
+          "destination": {
+            "pharmacyEmail": "pharmacy@example.org",
+            "canChange": true
+          }
+        }
+      }
+    }
+  ],
+  "routes": {
+    "GET /v1/storefront/example-shop/requests/tracking-token-0001": [
+      {
+        "status": 503,
+        "headers": {
+          "Content-Type": "text/html"
+        },
+        "text": "<html><body>Service Unavailable</body></html>"
+      },
+      {
+        "status": 200,
+        "json": {
+          "status": "in_review",
+          "submitted_at": 1800000000,
+          "destination_pharmacy_email": "pharmacy@example.org",
+          "change": "allowed"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "GET /v1/storefront/example-shop/requests/tracking-token-0001",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null
+        }
+      },
+      {
+        "route": "GET /v1/storefront/example-shop/requests/tracking-token-0001",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null
+        }
+      }
+    ]
+  }
+}

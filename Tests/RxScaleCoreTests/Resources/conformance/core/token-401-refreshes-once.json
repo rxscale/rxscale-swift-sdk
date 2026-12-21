@@ -1,0 +1,52 @@
+{
+  "scenario": "a 401 invalidates the token and retries once with a fresh one, which is then cached",
+  "kind": "token",
+  "calls": 2,
+  "tokens": [
+    {
+      "expiresIn": 600
+    },
+    {
+      "expiresIn": 600
+    }
+  ],
+  "responses": [
+    {
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {
+        "code": "invalid_token",
+        "description": "The token is invalid."
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {}
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {}
+    }
+  ],
+  "expected": {
+    "requests": 3,
+    "backoff": [],
+    "providerCalls": 2,
+    "sentTokens": [
+      0,
+      1,
+      1
+    ],
+    "result": {
+      "status": 200
+    }
+  }
+}

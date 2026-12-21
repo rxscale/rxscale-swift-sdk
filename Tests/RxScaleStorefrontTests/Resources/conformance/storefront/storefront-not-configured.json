@@ -1,0 +1,126 @@
+{
+  "scenario": "without a storefront in the configuration every call fails with featureUnavailable storefront, without a request",
+  "kind": "client",
+  "storefront": null,
+  "steps": [
+    {
+      "call": "configurator",
+      "args": {},
+      "result": {
+        "error": {
+          "case": "featureUnavailable",
+          "feature": "storefront"
+        }
+      }
+    },
+    {
+      "call": "requestCode",
+      "args": {
+        "email": "patient@example.com"
+      },
+      "result": {
+        "error": {
+          "case": "featureUnavailable",
+          "feature": "storefront"
+        }
+      }
+    },
+    {
+      "call": "confirm",
+      "args": {
+        "email": "patient@example.com",
+        "code": "042137"
+      },
+      "result": {
+        "error": {
+          "case": "featureUnavailable",
+          "feature": "storefront"
+        }
+      }
+    },
+    {
+      "call": "submitRequest",
+      "args": {
+        "request": {
+          "verificationToken": "verification-token-0001",
+          "questionnaireAnswers": {
+            "height_cm": 172,
+            "takes_medication": false
+          },
+          "pharmacyEmail": "pharmacy@example.org",
+          "deliveryAddress": {
+            "firstName": "Example",
+            "lastName": "Patient",
+            "street": "street-placeholder",
+            "houseNumber": "1",
+            "zipCode": "00000",
+            "city": "city-placeholder",
+            "country": "DE"
+          },
+          "lines": [],
+          "acceptedTextUids": [
+            "acknowledgment-text-0001"
+          ],
+          "profileFields": {
+            "insurance_company": "Example Insurance"
+          }
+        }
+      },
+      "result": {
+        "error": {
+          "case": "featureUnavailable",
+          "feature": "storefront"
+        }
+      }
+    },
+    {
+      "call": "status",
+      "args": {
+        "trackingToken": "tracking-token-0001"
+      },
+      "result": {
+        "error": {
+          "case": "featureUnavailable",
+          "feature": "storefront"
+        }
+      }
+    },
+    {
+      "call": "setDestinationPharmacyEmail",
+      "args": {
+        "trackingToken": "tracking-token-0001",
+        "email": "new-pharmacy@example.org"
+      },
+      "result": {
+        "error": {
+          "case": "featureUnavailable",
+          "feature": "storefront"
+        }
+      }
+    },
+    {
+      "call": "savedTrackingToken",
+      "args": {},
+      "result": {
+        "error": {
+          "case": "featureUnavailable",
+          "feature": "storefront"
+        }
+      }
+    },
+    {
+      "call": "forgetTrackingToken",
+      "args": {},
+      "result": {
+        "error": {
+          "case": "featureUnavailable",
+          "feature": "storefront"
+        }
+      }
+    }
+  ],
+  "routes": {},
+  "expected": {
+    "requests": []
+  }
+}

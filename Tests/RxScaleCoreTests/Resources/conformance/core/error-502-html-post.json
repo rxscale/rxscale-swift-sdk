@@ -1,0 +1,25 @@
+{
+  "scenario": "502 with an HTML body on a request that is not retried maps to server with the status",
+  "kind": "error",
+  "request": {
+    "method": "POST"
+  },
+  "responses": [
+    {
+      "status": 502,
+      "headers": {
+        "Content-Type": "text/html; charset=utf-8"
+      },
+      "text": "<html><head><title>502 Bad Gateway</title></head><body>Bad Gateway</body></html>"
+    }
+  ],
+  "expected": {
+    "requests": 1,
+    "result": {
+      "error": {
+        "case": "server",
+        "status": 502
+      }
+    }
+  }
+}

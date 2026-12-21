@@ -1,0 +1,22 @@
+{
+  "scenario": "409 with a body that is not JSON maps to conflict with an empty message",
+  "kind": "error",
+  "responses": [
+    {
+      "status": 409,
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8"
+      },
+      "text": "Conflict"
+    }
+  ],
+  "expected": {
+    "requests": 1,
+    "result": {
+      "error": {
+        "case": "conflict",
+        "message": ""
+      }
+    }
+  }
+}

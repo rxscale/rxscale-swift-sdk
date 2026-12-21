@@ -1,0 +1,98 @@
+{
+  "scenario": "a 404 on confirm is sent once more, with the same Idempotency-Key, and the booked appointment is the result",
+  "kind": "client",
+  "steps": [
+    {
+      "call": "confirm",
+      "args": {
+        "hold": {
+          "uid": "appointment-0001",
+          "slot": {
+            "doctorUid": "doctor-0001",
+            "doctorName": "Dr. Jane Doe",
+            "appointmentTypeUid": "appointment-type-0001",
+            "start": 1800003600,
+            "end": 1800004500,
+            "durationMinutes": 15,
+            "timeZone": "Europe/Berlin"
+          },
+          "expiresAt": 1800000900,
+          "ttlSeconds": 900,
+          "status": "held",
+          "visitReason": "Medication review"
+        }
+      },
+      "result": {
+        "value": {
+          "case": "confirmed",
+          "appointment": {
+            "uid": "appointment-0001",
+            "status": "confirmed",
+            "patientProfileUid": "patient-0001",
+            "doctorUid": "doctor-0001",
+            "appointmentTypeUid": "appointment-type-0001",
+            "start": 1800003600,
+            "end": 1800004500,
+            "estimatedDurationMinutes": 15,
+            "expiresAt": null,
+            "confirmedAt": 1800000120,
+            "cancelledAt": null,
+            "cancellationReason": null,
+            "visitReason": "Medication review",
+            "previousAppointmentUid": null
+          }
+        }
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/scheduling/holds/appointment-0001/confirm": [
+      {
+        "status": 404,
+        "json": {
+          "error": "Resource not found"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "uid": "appointment-0001",
+          "patient_profile_uid": "patient-0001",
+          "doctor_uid": "doctor-0001",
+          "appointment_type_uid": "appointment-type-0001",
+          "status": "confirmed",
+          "start_date": 1800003600,
+          "end_date": 1800004500,
+          "estimated_duration_minutes": 15,
+          "expires_at": null,
+          "confirmed_at": 1800000120,
+          "cancelled_at": null,
+          "cancellation_reason": null,
+          "visit_reason": "Medication review",
+          "previous_meeting_uid": null,
+          "was_expired": false
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/scheduling/holds/appointment-0001/confirm",
+        "bookingToken": true,
+        "headers": {
+          "Idempotency-Key": "<uuid:a>"
+        },
+        "text": ""
+      },
+      {
+        "route": "POST /v1/scheduling/holds/appointment-0001/confirm",
+        "bookingToken": true,
+        "headers": {
+          "Idempotency-Key": "<uuid:a>"
+        },
+        "text": ""
+      }
+    ]
+  }
+}

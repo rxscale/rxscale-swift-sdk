@@ -1,0 +1,23 @@
+{
+  "scenario": "404 maps to notFound",
+  "kind": "error",
+  "responses": [
+    {
+      "status": 404,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {
+        "error": "Resource not found"
+      }
+    }
+  ],
+  "expected": {
+    "requests": 1,
+    "result": {
+      "error": {
+        "case": "notFound"
+      }
+    }
+  }
+}

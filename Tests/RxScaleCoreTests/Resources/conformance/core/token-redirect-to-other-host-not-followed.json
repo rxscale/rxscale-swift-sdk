@@ -1,0 +1,31 @@
+{
+  "scenario": "a redirect to another host is not followed, so the booking token is sent only to the API",
+  "kind": "token",
+  "tokens": [
+    {
+      "expiresIn": 600
+    }
+  ],
+  "responses": [
+    {
+      "status": 302,
+      "headers": {
+        "Location": "https://elsewhere.example.com/v1/conformance"
+      }
+    }
+  ],
+  "expected": {
+    "requests": 1,
+    "backoff": [],
+    "providerCalls": 1,
+    "sentTokens": [
+      0
+    ],
+    "result": {
+      "error": {
+        "case": "server",
+        "status": 302
+      }
+    }
+  }
+}

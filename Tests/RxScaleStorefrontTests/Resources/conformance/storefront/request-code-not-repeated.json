@@ -1,0 +1,51 @@
+{
+  "scenario": "requestCode sends an email, so the HTTP stack does not repeat it: a 502 is the result",
+  "kind": "client",
+  "storefront": {
+    "slug": "example-shop",
+    "publishableKey": "storefront-key-0001"
+  },
+  "steps": [
+    {
+      "call": "requestCode",
+      "args": {
+        "email": "patient@example.com"
+      },
+      "result": {
+        "error": {
+          "case": "server",
+          "status": 502
+        }
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/storefront/example-shop/verifications": [
+      {
+        "status": 502,
+        "headers": {
+          "Content-Type": "text/html"
+        },
+        "text": "<html><head><title>502 Bad Gateway</title></head><body>Bad Gateway</body></html>"
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/storefront/example-shop/verifications",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "email": "patient@example.com",
+          "method": "code"
+        }
+      }
+    ]
+  }
+}

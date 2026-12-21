@@ -1,0 +1,23 @@
+{
+  "scenario": "402 maps to paymentRequired",
+  "kind": "error",
+  "responses": [
+    {
+      "status": 402,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {
+        "error": "Payment required"
+      }
+    }
+  ],
+  "expected": {
+    "requests": 1,
+    "result": {
+      "error": {
+        "case": "paymentRequired"
+      }
+    }
+  }
+}

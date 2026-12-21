@@ -1,0 +1,128 @@
+{
+  "scenario": "a conversation uid that cannot be one path segment names no conversation: notFound for every call, without asking the provider and without a request",
+  "kind": "client",
+  "invites": [
+    {
+      "token": "invite-0001"
+    }
+  ],
+  "steps": [
+    {
+      "call": "open",
+      "args": {
+        "conversationUid": ""
+      },
+      "result": {
+        "error": {
+          "case": "notFound"
+        }
+      }
+    },
+    {
+      "call": "open",
+      "args": {
+        "conversationUid": "conversation/0001"
+      },
+      "result": {
+        "error": {
+          "case": "notFound"
+        }
+      }
+    },
+    {
+      "call": "open",
+      "args": {
+        "conversationUid": "."
+      },
+      "result": {
+        "error": {
+          "case": "notFound"
+        }
+      }
+    },
+    {
+      "call": "open",
+      "args": {
+        "conversationUid": ".."
+      },
+      "result": {
+        "error": {
+          "case": "notFound"
+        }
+      }
+    },
+    {
+      "call": "open",
+      "args": {
+        "conversationUid": "conversation\\0001"
+      },
+      "result": {
+        "error": {
+          "case": "notFound"
+        }
+      }
+    },
+    {
+      "call": "messages",
+      "args": {
+        "conversationUid": "conversation/0001"
+      },
+      "result": {
+        "error": {
+          "case": "notFound"
+        }
+      }
+    },
+    {
+      "call": "send",
+      "args": {
+        "conversationUid": "conversation/0001",
+        "text": "Thank you, see you tomorrow."
+      },
+      "result": {
+        "error": {
+          "case": "notFound"
+        }
+      }
+    },
+    {
+      "call": "markRead",
+      "args": {
+        "conversationUid": "conversation/0001",
+        "upTo": 4
+      },
+      "result": {
+        "error": {
+          "case": "notFound"
+        }
+      }
+    },
+    {
+      "call": "typing",
+      "args": {
+        "conversationUid": "conversation/0001"
+      },
+      "result": {
+        "error": {
+          "case": "notFound"
+        }
+      }
+    },
+    {
+      "call": "typingStatus",
+      "args": {
+        "conversationUid": "conversation/0001"
+      },
+      "result": {
+        "error": {
+          "case": "notFound"
+        }
+      }
+    }
+  ],
+  "routes": {},
+  "expected": {
+    "requests": [],
+    "chatTokenProviderCalls": []
+  }
+}

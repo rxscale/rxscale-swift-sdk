@@ -1,0 +1,46 @@
+{
+  "scenario": "the retry after a 401 also applies to a POST without an Idempotency-Key header",
+  "kind": "token",
+  "request": {
+    "method": "POST"
+  },
+  "tokens": [
+    {
+      "expiresIn": 600
+    },
+    {
+      "expiresIn": 600
+    }
+  ],
+  "responses": [
+    {
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {
+        "code": "invalid_token",
+        "description": "The token is invalid."
+      }
+    },
+    {
+      "status": 201,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {}
+    }
+  ],
+  "expected": {
+    "requests": 2,
+    "backoff": [],
+    "providerCalls": 2,
+    "sentTokens": [
+      0,
+      1
+    ],
+    "result": {
+      "status": 201
+    }
+  }
+}

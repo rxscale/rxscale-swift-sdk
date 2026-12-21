@@ -1,0 +1,155 @@
+{
+  "scenario": "after a failed hold, holding the same slot with the same reason sends the same Idempotency-Key and gets the hold",
+  "kind": "client",
+  "steps": [
+    {
+      "call": "hold",
+      "args": {
+        "slot": {
+          "doctorUid": "doctor-0001",
+          "doctorName": "Dr. Jane Doe",
+          "appointmentTypeUid": "appointment-type-0001",
+          "start": 1800003600,
+          "end": 1800004500,
+          "durationMinutes": 15,
+          "timeZone": "Europe/Berlin"
+        },
+        "visitReason": "Medication review"
+      },
+      "result": {
+        "error": {
+          "case": "server",
+          "status": 503
+        }
+      }
+    },
+    {
+      "call": "hold",
+      "args": {
+        "slot": {
+          "doctorUid": "doctor-0001",
+          "doctorName": "Dr. Jane Doe",
+          "appointmentTypeUid": "appointment-type-0001",
+          "start": 1800003600,
+          "end": 1800004500,
+          "durationMinutes": 15,
+          "timeZone": "Europe/Berlin"
+        },
+        "visitReason": "Medication review"
+      },
+      "result": {
+        "value": {
+          "uid": "appointment-0001",
+          "slot": {
+            "doctorUid": "doctor-0001",
+            "doctorName": "Dr. Jane Doe",
+            "appointmentTypeUid": "appointment-type-0001",
+            "start": 1800003600,
+            "end": 1800004500,
+            "durationMinutes": 15,
+            "timeZone": "Europe/Berlin"
+          },
+          "expiresAt": 1800000900,
+          "ttlSeconds": 900,
+          "status": "held",
+          "visitReason": "Medication review"
+        }
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/scheduling/holds": [
+      {
+        "status": 503,
+        "headers": {
+          "Content-Type": "text/html"
+        },
+        "text": "<html><body>Service Unavailable</body></html>"
+      },
+      {
+        "status": 503,
+        "headers": {
+          "Content-Type": "text/html"
+        },
+        "text": "<html><body>Service Unavailable</body></html>"
+      },
+      {
+        "status": 503,
+        "headers": {
+          "Content-Type": "text/html"
+        },
+        "text": "<html><body>Service Unavailable</body></html>"
+      },
+      {
+        "status": 201,
+        "json": {
+          "hold_uid": "appointment-0001",
+          "expires_at": 1800000900,
+          "ttl_seconds": 900,
+          "status": "held",
+          "visit_reason": "Medication review"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/scheduling/holds",
+        "bookingToken": true,
+        "headers": {
+          "Idempotency-Key": "<uuid:a>",
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "doctor_uid": "doctor-0001",
+          "appointment_type_uid": "appointment-type-0001",
+          "start_date": 1800003600,
+          "visit_reason": "Medication review"
+        }
+      },
+      {
+        "route": "POST /v1/scheduling/holds",
+        "bookingToken": true,
+        "headers": {
+          "Idempotency-Key": "<uuid:a>",
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "doctor_uid": "doctor-0001",
+          "appointment_type_uid": "appointment-type-0001",
+          "start_date": 1800003600,
+          "visit_reason": "Medication review"
+        }
+      },
+      {
+        "route": "POST /v1/scheduling/holds",
+        "bookingToken": true,
+        "headers": {
+          "Idempotency-Key": "<uuid:a>",
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "doctor_uid": "doctor-0001",
+          "appointment_type_uid": "appointment-type-0001",
+          "start_date": 1800003600,
+          "visit_reason": "Medication review"
+        }
+      },
+      {
+        "route": "POST /v1/scheduling/holds",
+        "bookingToken": true,
+        "headers": {
+          "Idempotency-Key": "<uuid:a>",
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "doctor_uid": "doctor-0001",
+          "appointment_type_uid": "appointment-type-0001",
+          "start_date": 1800003600,
+          "visit_reason": "Medication review"
+        }
+      }
+    ]
+  }
+}

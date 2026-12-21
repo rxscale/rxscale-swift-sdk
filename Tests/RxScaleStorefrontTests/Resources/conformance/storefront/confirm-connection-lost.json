@@ -1,0 +1,47 @@
+{
+  "scenario": "a confirm whose connection breaks is not sent again and fails with network, whose text holds neither the address nor the code",
+  "kind": "client",
+  "storefront": {
+    "slug": "example-shop",
+    "publishableKey": "storefront-key-0001"
+  },
+  "steps": [
+    {
+      "call": "confirm",
+      "args": {
+        "email": "patient@example.com",
+        "code": "042137"
+      },
+      "result": {
+        "error": {
+          "case": "network"
+        }
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/storefront/example-shop/verifications/confirm": [
+      {
+        "transport": "disconnect"
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/storefront/example-shop/verifications/confirm",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "email": "patient@example.com",
+          "code": "042137"
+        }
+      }
+    ]
+  }
+}

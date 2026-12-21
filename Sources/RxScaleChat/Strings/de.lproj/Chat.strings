@@ -1,0 +1,31 @@
+/* The chat screen. */
+
+"title" = "Nachrichten";
+"loading" = "Die Unterhaltung wird geladen …";
+"empty" = "Noch keine Nachrichten. Schreiben Sie hier Ihrer Ärztin oder Ihrem Arzt.";
+"offline" = "Keine Internetverbindung";
+"offline_message" = "Verbinden Sie sich mit dem Internet. Die Unterhaltung wird geladen, sobald Sie wieder online sind.";
+"load_failed" = "Die Unterhaltung konnte nicht geladen werden";
+"load_failed_message" = "Versuchen Sie es gleich noch einmal.";
+"unavailable" = "Dieser Chat ist nicht verfügbar";
+"unavailable_message" = "Bitte wenden Sie sich an Ihre Praxis.";
+"unauthorized" = "Ihr Zugang zu diesem Chat ist abgelaufen";
+"unauthorized_message" = "Versuchen Sie es erneut, um den Chat noch einmal zu öffnen.";
+"try_again" = "Erneut versuchen";
+"reconnecting" = "Verbindungsproblem. Neuer Versuch …";
+"typing" = "Ihre Ärztin oder Ihr Arzt schreibt …";
+"input_label" = "Nachricht";
+"send" = "Senden";
+"too_long" = "Diese Nachricht ist zu lang zum Senden.";
+"sending" = "Wird gesendet …";
+"not_sent" = "Nicht gesendet";
+"send_again" = "Erneut senden";
+"deleted" = "Diese Nachricht wurde gelöscht.";
+"text_unavailable" = "Diese Nachricht kann nicht angezeigt werden.";
+"today" = "Heute";
+"yesterday" = "Gestern";
+"sender_patient" = "Sie";
+"sender_doctor" = "Ihre Ärztin oder Ihr Arzt";
+/* Names neither the doctor nor a brand: a sender this SDK version does not know. */
+"sender_other" = "Nachricht";
+"message_description" = "%1$@, %2$@: %3$@";

@@ -1,0 +1,18 @@
+/* The questionnaire screen. */
+
+"close" = "Schließen";
+"progress" = "Seite %1$ld von %2$ld";
+"loading" = "Der Fragebogen wird geladen …";
+"submitting" = "Ihre Antworten werden gesendet …";
+"sent" = "Ihre Antworten wurden gesendet";
+"sent_message" = "Vielen Dank.";
+"load_failed" = "Der Fragebogen konnte nicht geladen werden";
+"load_failed_network_message" = "Prüfen Sie Ihre Verbindung und versuchen Sie es dann erneut.";
+"load_failed_message" = "Versuchen Sie es gleich noch einmal.";
+"try_again" = "Erneut versuchen";
+"unavailable" = "Dieser Fragebogen ist nicht verfügbar";
+"unavailable_message" = "Bitte versuchen Sie es später erneut.";
+"submit_invalid" = "Einige Antworten wurden nicht angenommen. Prüfen Sie Ihre Antworten und senden Sie sie erneut.";
+"submit_offline" = "Ihre Antworten konnten nicht gesendet werden. Prüfen Sie Ihre Verbindung und versuchen Sie es dann erneut.";
+"submit_failed" = "Ihre Antworten konnten nicht gesendet werden. Versuchen Sie es gleich noch einmal.";
+"submit_too_large" = "Die Antworten sind zu groß zum Senden. Verwenden Sie kleinere Dateien und senden Sie sie erneut.";

@@ -1,0 +1,59 @@
+{
+  "scenario": "the patient's own address as the pharmacy address is refused with a field error: validation",
+  "kind": "client",
+  "storefront": {
+    "slug": "example-shop",
+    "publishableKey": "storefront-key-0001"
+  },
+  "steps": [
+    {
+      "call": "setDestinationPharmacyEmail",
+      "args": {
+        "trackingToken": "tracking-token-0001",
+        "email": "patient@example.com"
+      },
+      "result": {
+        "error": {
+          "case": "validation",
+          "fields": {
+            "destination_pharmacy_email": [
+              "The pharmacy email address must not be the patient's own email address."
+            ]
+          },
+          "messages": []
+        }
+      }
+    }
+  ],
+  "routes": {
+    "PATCH /v1/storefront/example-shop/requests/tracking-token-0001/destination-pharmacy-email": [
+      {
+        "status": 400,
+        "json": {
+          "error": {
+            "destination_pharmacy_email": [
+              "The pharmacy email address must not be the patient's own email address."
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "PATCH /v1/storefront/example-shop/requests/tracking-token-0001/destination-pharmacy-email",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "destination_pharmacy_email": "patient@example.com"
+        }
+      }
+    ]
+  }
+}

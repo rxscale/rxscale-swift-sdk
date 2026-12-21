@@ -1,0 +1,31 @@
+{
+  "scenario": "400 with a list of messages maps to validation with those messages and no fields",
+  "kind": "error",
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {
+        "error": [
+          "Start must be before end.",
+          "Pick a time in the future."
+        ]
+      }
+    }
+  ],
+  "expected": {
+    "requests": 1,
+    "result": {
+      "error": {
+        "case": "validation",
+        "fields": {},
+        "messages": [
+          "Start must be before end.",
+          "Pick a time in the future."
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "scenario": "a token whose exp cannot be read is used once and not cached",
+  "kind": "token",
+  "calls": 2,
+  "tokens": [
+    {
+      "expiresIn": null
+    },
+    {
+      "expiresIn": null
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {}
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {}
+    }
+  ],
+  "expected": {
+    "requests": 2,
+    "backoff": [],
+    "providerCalls": 2,
+    "sentTokens": [
+      0,
+      1
+    ],
+    "result": {
+      "status": 200
+    }
+  }
+}

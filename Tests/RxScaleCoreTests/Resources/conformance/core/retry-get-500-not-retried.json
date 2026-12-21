@@ -1,0 +1,25 @@
+{
+  "scenario": "500 is never retried",
+  "kind": "retry",
+  "responses": [
+    {
+      "status": 500,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {
+        "error": "Internal server error"
+      }
+    }
+  ],
+  "expected": {
+    "requests": 1,
+    "backoff": [],
+    "result": {
+      "error": {
+        "case": "server",
+        "status": 500
+      }
+    }
+  }
+}

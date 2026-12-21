@@ -1,0 +1,59 @@
+{
+  "scenario": "an id that cannot be one path segment names no questionnaire: notFound without a request, for every call",
+  "kind": "client",
+  "steps": [
+    {
+      "call": "questionnaire",
+      "args": {
+        "id": "../questionnaire-0001"
+      },
+      "result": {
+        "error": {
+          "case": "notFound"
+        }
+      }
+    },
+    {
+      "call": "questionnaire",
+      "args": {
+        "id": ""
+      },
+      "result": {
+        "error": {
+          "case": "notFound"
+        }
+      }
+    },
+    {
+      "call": "products",
+      "args": {
+        "questionnaireId": "a/b"
+      },
+      "result": {
+        "error": {
+          "case": "notFound"
+        }
+      }
+    },
+    {
+      "call": "submit",
+      "args": {
+        "questionnaireId": "..",
+        "data": {
+          "height_cm": 172,
+          "takes_medication": false,
+          "product": "product-0001"
+        }
+      },
+      "result": {
+        "error": {
+          "case": "notFound"
+        }
+      }
+    }
+  ],
+  "routes": {},
+  "expected": {
+    "requests": []
+  }
+}

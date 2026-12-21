@@ -1,0 +1,78 @@
+{
+  "scenario": "an appointment can be joined from 600 s before its start until 3600 s after its end, both included",
+  "kind": "join-window",
+  "cases": [
+    {
+      "name": "one second before the window opens",
+      "start": 1800003600,
+      "end": 1800004500,
+      "estimatedDurationMinutes": 15,
+      "now": 1800002999,
+      "canJoin": false
+    },
+    {
+      "name": "the window opens 600 s before the start",
+      "start": 1800003600,
+      "end": 1800004500,
+      "estimatedDurationMinutes": 15,
+      "now": 1800003000,
+      "canJoin": true
+    },
+    {
+      "name": "during the appointment",
+      "start": 1800003600,
+      "end": 1800004500,
+      "estimatedDurationMinutes": 15,
+      "now": 1800003900,
+      "canJoin": true
+    },
+    {
+      "name": "the window closes 3600 s after the end",
+      "start": 1800003600,
+      "end": 1800004500,
+      "estimatedDurationMinutes": 15,
+      "now": 1800008100,
+      "canJoin": true
+    },
+    {
+      "name": "one second after the window closed",
+      "start": 1800003600,
+      "end": 1800004500,
+      "estimatedDurationMinutes": 15,
+      "now": 1800008101,
+      "canJoin": false
+    },
+    {
+      "name": "without an end, the duration ends it",
+      "start": 1800003600,
+      "end": null,
+      "estimatedDurationMinutes": 15,
+      "now": 1800008100,
+      "canJoin": true
+    },
+    {
+      "name": "without an end, one second too late",
+      "start": 1800003600,
+      "end": null,
+      "estimatedDurationMinutes": 15,
+      "now": 1800008101,
+      "canJoin": false
+    },
+    {
+      "name": "without an end or a duration, the start ends it",
+      "start": 1800003600,
+      "end": null,
+      "estimatedDurationMinutes": null,
+      "now": 1800007200,
+      "canJoin": true
+    },
+    {
+      "name": "without an end or a duration, one second too late",
+      "start": 1800003600,
+      "end": null,
+      "estimatedDurationMinutes": null,
+      "now": 1800007201,
+      "canJoin": false
+    }
+  ]
+}

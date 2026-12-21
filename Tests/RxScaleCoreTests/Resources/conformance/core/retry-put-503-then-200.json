@@ -1,0 +1,28 @@
+{
+  "scenario": "PUT is retried after 503",
+  "kind": "retry",
+  "request": {
+    "method": "PUT"
+  },
+  "responses": [
+    {
+      "status": 503
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {}
+    }
+  ],
+  "expected": {
+    "requests": 2,
+    "backoff": [
+      0.5
+    ],
+    "result": {
+      "status": 200
+    }
+  }
+}

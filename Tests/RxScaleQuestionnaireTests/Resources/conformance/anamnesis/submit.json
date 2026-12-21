@@ -1,0 +1,50 @@
+{
+  "scenario": "submit sends the answers as data without a credential or an idempotency key, and returns the anamnesis uid",
+  "kind": "client",
+  "steps": [
+    {
+      "call": "submit",
+      "args": {
+        "questionnaireId": "questionnaire-0001",
+        "data": {
+          "height_cm": 172,
+          "takes_medication": false,
+          "product": "product-0001"
+        }
+      },
+      "result": {
+        "value": "anamnesis-0001"
+      }
+    }
+  ],
+  "routes": {
+    "POST /v4/anamnesis/questionnaires/questionnaire-0001/submissions": [
+      {
+        "status": 201,
+        "json": {
+          "uid": "anamnesis-0001"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v4/anamnesis/questionnaires/questionnaire-0001/submissions",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": null,
+          "Idempotency-Key": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "data": {
+            "height_cm": 172,
+            "takes_medication": false,
+            "product": "product-0001"
+          }
+        }
+      }
+    ]
+  }
+}

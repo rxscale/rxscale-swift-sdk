@@ -1,0 +1,131 @@
+{
+  "scenario": "each send is a message of its own with its own client_message_uuid",
+  "kind": "client",
+  "jwts": {
+    "session": {
+      "exp": 4102444800,
+      "iat": 1800000000,
+      "conversation_uid": "conversation-0001"
+    }
+  },
+  "invites": [
+    {
+      "token": "invite-0001"
+    }
+  ],
+  "steps": [
+    {
+      "call": "send",
+      "args": {
+        "conversationUid": "conversation-0001",
+        "text": "First."
+      },
+      "result": {
+        "value": {
+          "uid": "message-0005",
+          "sequenceNumber": 5,
+          "sender": "patient",
+          "body": "First.",
+          "isDeleted": false,
+          "createdAt": 1800000300,
+          "clientMessageUuid": "<uuid:a>",
+          "delivery": "sent"
+        }
+      }
+    },
+    {
+      "call": "send",
+      "args": {
+        "conversationUid": "conversation-0001",
+        "text": "Second."
+      },
+      "result": {
+        "value": {
+          "uid": "message-0006",
+          "sequenceNumber": 6,
+          "sender": "patient",
+          "body": "Second.",
+          "isDeleted": false,
+          "createdAt": 1800000360,
+          "clientMessageUuid": "<uuid:b>",
+          "delivery": "sent"
+        }
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/patient/chat/token/redeem": [
+      {
+        "status": 200,
+        "json": {
+          "session_token": "$jwt:session",
+          "conversation_uid": "conversation-0001"
+        }
+      }
+    ],
+    "POST /v1/patient/chat/conversations/conversation-0001/messages": [
+      {
+        "status": 201,
+        "json": {
+          "uid": "message-0005",
+          "sequence_number": 5,
+          "client_message_uuid": "$request:client_message_uuid",
+          "created_at": 1800000300
+        }
+      },
+      {
+        "status": 201,
+        "json": {
+          "uid": "message-0006",
+          "sequence_number": 6,
+          "client_message_uuid": "$request:client_message_uuid",
+          "created_at": 1800000360
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/patient/chat/token/redeem",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "token": "invite-0001"
+        }
+      },
+      {
+        "route": "POST /v1/patient/chat/conversations/conversation-0001/messages",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": "Bearer $jwt:session",
+          "Idempotency-Key": "<uuid:a>",
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "client_message_uuid": "<uuid:a>",
+          "body": "First."
+        }
+      },
+      {
+        "route": "POST /v1/patient/chat/conversations/conversation-0001/messages",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": "Bearer $jwt:session",
+          "Idempotency-Key": "<uuid:b>",
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "client_message_uuid": "<uuid:b>",
+          "body": "Second."
+        }
+      }
+    ],
+    "chatTokenProviderCalls": [
+      "conversation-0001"
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "scenario": "a token with 600 s left is reused for the next request",
+  "kind": "token",
+  "calls": 2,
+  "tokens": [
+    {
+      "expiresIn": 600
+    },
+    {
+      "expiresIn": 600
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {}
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {}
+    }
+  ],
+  "expected": {
+    "requests": 2,
+    "backoff": [],
+    "providerCalls": 1,
+    "sentTokens": [
+      0,
+      0
+    ],
+    "result": {
+      "status": 200
+    }
+  }
+}

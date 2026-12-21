@@ -1,0 +1,98 @@
+{
+  "scenario": "the patient's own address as the pharmacy address is refused with a message that names no field: validation",
+  "kind": "client",
+  "storefront": {
+    "slug": "example-shop",
+    "publishableKey": "storefront-key-0001"
+  },
+  "steps": [
+    {
+      "call": "submitRequest",
+      "args": {
+        "request": {
+          "verificationToken": "verification-token-0001",
+          "questionnaireAnswers": {
+            "height_cm": 172,
+            "takes_medication": false
+          },
+          "pharmacyEmail": "patient@example.com",
+          "deliveryAddress": {
+            "firstName": "Example",
+            "lastName": "Patient",
+            "street": "street-placeholder",
+            "houseNumber": "1",
+            "zipCode": "00000",
+            "city": "city-placeholder",
+            "country": "DE"
+          },
+          "lines": [],
+          "acceptedTextUids": [
+            "acknowledgment-text-0001"
+          ],
+          "profileFields": {
+            "insurance_company": "Example Insurance"
+          }
+        }
+      },
+      "result": {
+        "error": {
+          "case": "validation",
+          "fields": {},
+          "messages": [
+            "The pharmacy email address must not be the patient's own email address."
+          ]
+        }
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/storefront/example-shop/requests": [
+      {
+        "status": 400,
+        "json": {
+          "error": [
+            "The pharmacy email address must not be the patient's own email address."
+          ]
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/storefront/example-shop/requests",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "verification_token": "verification-token-0001",
+          "questionnaire_answers": {
+            "height_cm": 172,
+            "takes_medication": false
+          },
+          "pharmacy_email": "patient@example.com",
+          "delivery_address": {
+            "first_name": "Example",
+            "last_name": "Patient",
+            "street": "street-placeholder",
+            "house_number": "1",
+            "zip_code": "00000",
+            "city": "city-placeholder",
+            "country": "DE"
+          },
+          "lines": [],
+          "accepted_text_uids": [
+            "acknowledgment-text-0001"
+          ],
+          "profile_fields": {
+            "insurance_company": "Example Insurance"
+          }
+        }
+      }
+    ]
+  }
+}

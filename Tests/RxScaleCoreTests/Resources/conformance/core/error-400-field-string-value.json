@@ -1,0 +1,31 @@
+{
+  "scenario": "400 with a field whose error is a single string wraps it in a list",
+  "kind": "error",
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {
+        "error": {
+          "slot": "Slot is no longer available."
+        }
+      }
+    }
+  ],
+  "expected": {
+    "requests": 1,
+    "result": {
+      "error": {
+        "case": "validation",
+        "fields": {
+          "slot": [
+            "Slot is no longer available."
+          ]
+        },
+        "messages": []
+      }
+    }
+  }
+}

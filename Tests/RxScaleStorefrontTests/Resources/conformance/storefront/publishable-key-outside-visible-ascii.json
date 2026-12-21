@@ -1,0 +1,103 @@
+{
+  "scenario": "a publishable key with a character outside visible ASCII cannot be sent in a header and matches no storefront: notFound without a request",
+  "kind": "client",
+  "storefront": {
+    "slug": "example-shop",
+    "publishableKey": "publishable key 0001"
+  },
+  "steps": [
+    {
+      "call": "configurator",
+      "args": {},
+      "result": {
+        "error": {
+          "case": "notFound"
+        }
+      }
+    },
+    {
+      "call": "requestCode",
+      "args": {
+        "email": "patient@example.com"
+      },
+      "result": {
+        "error": {
+          "case": "notFound"
+        }
+      }
+    },
+    {
+      "call": "confirm",
+      "args": {
+        "email": "patient@example.com",
+        "code": "042137"
+      },
+      "result": {
+        "error": {
+          "case": "notFound"
+        }
+      }
+    },
+    {
+      "call": "submitRequest",
+      "args": {
+        "request": {
+          "verificationToken": "verification-token-0001",
+          "questionnaireAnswers": {
+            "height_cm": 172,
+            "takes_medication": false
+          },
+          "pharmacyEmail": "pharmacy@example.org",
+          "deliveryAddress": {
+            "firstName": "Example",
+            "lastName": "Patient",
+            "street": "street-placeholder",
+            "houseNumber": "1",
+            "zipCode": "00000",
+            "city": "city-placeholder",
+            "country": "DE"
+          },
+          "lines": [],
+          "acceptedTextUids": [
+            "acknowledgment-text-0001"
+          ],
+          "profileFields": {
+            "insurance_company": "Example Insurance"
+          }
+        }
+      },
+      "result": {
+        "error": {
+          "case": "notFound"
+        }
+      }
+    },
+    {
+      "call": "status",
+      "args": {
+        "trackingToken": "tracking-token-0001"
+      },
+      "result": {
+        "error": {
+          "case": "notFound"
+        }
+      }
+    },
+    {
+      "call": "setDestinationPharmacyEmail",
+      "args": {
+        "trackingToken": "tracking-token-0001",
+        "email": "new-pharmacy@example.org"
+      },
+      "result": {
+        "error": {
+          "case": "notFound"
+        }
+      }
+    }
+  ],
+  "routes": {},
+  "expected": {
+    "requests": []
+  }
+}

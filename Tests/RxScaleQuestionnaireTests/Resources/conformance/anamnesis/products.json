@@ -1,0 +1,53 @@
+{
+  "scenario": "products lists the questionnaire's products by uid and display name, without a credential",
+  "kind": "client",
+  "steps": [
+    {
+      "call": "products",
+      "args": {
+        "questionnaireId": "questionnaire-0001"
+      },
+      "result": {
+        "value": [
+          {
+            "uid": "product-0001",
+            "displayName": "Example Product One"
+          },
+          {
+            "uid": "product-0002",
+            "displayName": "Example Product Two"
+          }
+        ]
+      }
+    }
+  ],
+  "routes": {
+    "GET /v4/anamnesis/questionnaires/questionnaire-0001/products": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "uid": "product-0001",
+            "display_name": "Example Product One"
+          },
+          {
+            "uid": "product-0002",
+            "display_name": "Example Product Two"
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "GET /v4/anamnesis/questionnaires/questionnaire-0001/products",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": null,
+          "Idempotency-Key": null
+        }
+      }
+    ]
+  }
+}

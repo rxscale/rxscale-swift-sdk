@@ -1,0 +1,25 @@
+{
+  "scenario": "GET is retried after an I/O failure",
+  "kind": "retry",
+  "responses": [
+    {
+      "transport": "disconnect"
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {}
+    }
+  ],
+  "expected": {
+    "requests": 2,
+    "backoff": [
+      0.5
+    ],
+    "result": {
+      "status": 200
+    }
+  }
+}

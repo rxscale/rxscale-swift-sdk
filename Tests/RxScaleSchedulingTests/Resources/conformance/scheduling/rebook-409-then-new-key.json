@@ -1,0 +1,78 @@
+{
+  "scenario": "a 409 on rebook is a conflict, and the same rebook afterwards uses a new key",
+  "kind": "client",
+  "steps": [
+    {
+      "call": "rebook",
+      "args": {
+        "appointmentUid": "appointment-0001",
+        "newStartDate": 1800090000,
+        "newDoctorUid": "doctor-0002"
+      },
+      "result": {
+        "error": {
+          "case": "conflict",
+          "message": "Appointment type only allows rebooking with the same doctor"
+        }
+      }
+    },
+    {
+      "call": "rebook",
+      "args": {
+        "appointmentUid": "appointment-0001",
+        "newStartDate": 1800090000,
+        "newDoctorUid": "doctor-0002"
+      },
+      "result": {
+        "error": {
+          "case": "conflict",
+          "message": "Appointment type only allows rebooking with the same doctor"
+        }
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/scheduling/appointments/appointment-0001/rebook": [
+      {
+        "status": 409,
+        "json": {
+          "error": "Appointment type only allows rebooking with the same doctor"
+        }
+      },
+      {
+        "status": 409,
+        "json": {
+          "error": "Appointment type only allows rebooking with the same doctor"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/scheduling/appointments/appointment-0001/rebook",
+        "bookingToken": true,
+        "headers": {
+          "Idempotency-Key": "<uuid:a>",
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "new_start_date": 1800090000,
+          "new_doctor_uid": "doctor-0002"
+        }
+      },
+      {
+        "route": "POST /v1/scheduling/appointments/appointment-0001/rebook",
+        "bookingToken": true,
+        "headers": {
+          "Idempotency-Key": "<uuid:b>",
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "new_start_date": 1800090000,
+          "new_doctor_uid": "doctor-0002"
+        }
+      }
+    ]
+  }
+}

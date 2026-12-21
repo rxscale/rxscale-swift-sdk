@@ -1,0 +1,53 @@
+{
+  "scenario": "a 502 is server(502), and the submit is not sent again: the API makes a new anamnesis of every submit it accepts",
+  "kind": "client",
+  "steps": [
+    {
+      "call": "submit",
+      "args": {
+        "questionnaireId": "questionnaire-0001",
+        "data": {
+          "height_cm": 172,
+          "takes_medication": false,
+          "product": "product-0001"
+        }
+      },
+      "result": {
+        "error": {
+          "case": "server",
+          "status": 502
+        }
+      }
+    }
+  ],
+  "routes": {
+    "POST /v4/anamnesis/questionnaires/questionnaire-0001/submissions": [
+      {
+        "status": 502,
+        "json": {
+          "error": "submission validator unavailable"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v4/anamnesis/questionnaires/questionnaire-0001/submissions",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": null,
+          "Idempotency-Key": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "data": {
+            "height_cm": 172,
+            "takes_medication": false,
+            "product": "product-0001"
+          }
+        }
+      }
+    ]
+  }
+}

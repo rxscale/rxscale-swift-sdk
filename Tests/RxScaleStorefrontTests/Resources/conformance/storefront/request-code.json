@@ -1,0 +1,47 @@
+{
+  "scenario": "requestCode asks for a code sent by email and gets the one 202 the server always answers",
+  "kind": "client",
+  "storefront": {
+    "slug": "example-shop",
+    "publishableKey": "storefront-key-0001"
+  },
+  "steps": [
+    {
+      "call": "requestCode",
+      "args": {
+        "email": "patient@example.com"
+      },
+      "result": {
+        "value": null
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/storefront/example-shop/verifications": [
+      {
+        "status": 202,
+        "json": {
+          "status": "accepted"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/storefront/example-shop/verifications",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "email": "patient@example.com",
+          "method": "code"
+        }
+      }
+    ]
+  }
+}

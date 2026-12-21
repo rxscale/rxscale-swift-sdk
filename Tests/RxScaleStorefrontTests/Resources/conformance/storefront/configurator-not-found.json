@@ -1,0 +1,42 @@
+{
+  "scenario": "an unknown slug and a wrong publishable key get the same 404: notFound",
+  "kind": "client",
+  "storefront": {
+    "slug": "example-shop",
+    "publishableKey": "storefront-key-0001"
+  },
+  "steps": [
+    {
+      "call": "configurator",
+      "args": {},
+      "result": {
+        "error": {
+          "case": "notFound"
+        }
+      }
+    }
+  ],
+  "routes": {
+    "GET /v1/storefront/example-shop/configurator": [
+      {
+        "status": 404,
+        "json": {
+          "error": "Resource not found"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "GET /v1/storefront/example-shop/configurator",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null
+        }
+      }
+    ]
+  }
+}

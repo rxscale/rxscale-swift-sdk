@@ -1,0 +1,55 @@
+{
+  "scenario": "an address the server cannot read as one is refused with its message: validation",
+  "kind": "client",
+  "storefront": {
+    "slug": "example-shop",
+    "publishableKey": "storefront-key-0001"
+  },
+  "steps": [
+    {
+      "call": "requestCode",
+      "args": {
+        "email": "not-an-address"
+      },
+      "result": {
+        "error": {
+          "case": "validation",
+          "fields": {},
+          "messages": [
+            "That is not a valid email address."
+          ]
+        }
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/storefront/example-shop/verifications": [
+      {
+        "status": 400,
+        "json": {
+          "error": [
+            "That is not a valid email address."
+          ]
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/storefront/example-shop/verifications",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "email": "not-an-address",
+          "method": "code"
+        }
+      }
+    ]
+  }
+}

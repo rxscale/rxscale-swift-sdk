@@ -1,0 +1,17 @@
+{
+  "scenario": "a response that never arrives maps to timeout",
+  "kind": "error",
+  "responses": [
+    {
+      "transport": "timeout"
+    }
+  ],
+  "expected": {
+    "requests": 1,
+    "result": {
+      "error": {
+        "case": "timeout"
+      }
+    }
+  }
+}

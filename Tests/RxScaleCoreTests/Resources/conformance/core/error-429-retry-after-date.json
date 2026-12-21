@@ -1,0 +1,23 @@
+{
+  "scenario": "429 with a Retry-After date instead of seconds maps to rateLimited with no retry time",
+  "kind": "error",
+  "responses": [
+    {
+      "status": 429,
+      "headers": {
+        "Content-Type": "text/html; charset=utf-8",
+        "Retry-After": "Wed, 21 Oct 2026 07:28:00 GMT"
+      },
+      "text": "<!doctype html><html><head><title>429 Too Many Requests</title></head><body><h1>Too Many Requests</h1></body></html>"
+    }
+  ],
+  "expected": {
+    "requests": 1,
+    "result": {
+      "error": {
+        "case": "rateLimited",
+        "retryAfter": null
+      }
+    }
+  }
+}

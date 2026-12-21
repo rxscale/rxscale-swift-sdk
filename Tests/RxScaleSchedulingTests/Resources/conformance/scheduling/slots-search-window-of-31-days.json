@@ -1,0 +1,47 @@
+{
+  "scenario": "a window of exactly 31 days is sent",
+  "kind": "client",
+  "steps": [
+    {
+      "call": "searchSlots",
+      "args": {
+        "query": {
+          "shopUid": "shop-0001",
+          "appointmentTypeUid": "appointment-type-0001",
+          "from": 1800000000,
+          "to": 1802678400
+        }
+      },
+      "result": {
+        "value": []
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/scheduling/slots/search": [
+      {
+        "status": 200,
+        "json": {
+          "slots": []
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/scheduling/slots/search",
+        "bookingToken": false,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "shop_uid": "shop-0001",
+          "appointment_type_uid": "appointment-type-0001",
+          "from": 1800000000,
+          "to": 1802678400
+        }
+      }
+    ]
+  }
+}

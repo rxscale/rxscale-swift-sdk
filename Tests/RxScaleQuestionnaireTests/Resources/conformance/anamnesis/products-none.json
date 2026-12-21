@@ -1,0 +1,35 @@
+{
+  "scenario": "a questionnaire without products has an empty list",
+  "kind": "client",
+  "steps": [
+    {
+      "call": "products",
+      "args": {
+        "questionnaireId": "questionnaire-0001"
+      },
+      "result": {
+        "value": []
+      }
+    }
+  ],
+  "routes": {
+    "GET /v4/anamnesis/questionnaires/questionnaire-0001/products": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "GET /v4/anamnesis/questionnaires/questionnaire-0001/products",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": null,
+          "Idempotency-Key": null
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "scenario": "every appointment field is decoded, also those that are null after a plain confirm",
+  "kind": "client",
+  "steps": [
+    {
+      "call": "confirm",
+      "args": {
+        "hold": {
+          "uid": "appointment-0001",
+          "slot": {
+            "doctorUid": "doctor-0001",
+            "doctorName": "Dr. Jane Doe",
+            "appointmentTypeUid": "appointment-type-0001",
+            "start": 1800003600,
+            "end": 1800004500,
+            "durationMinutes": 15,
+            "timeZone": "Europe/Berlin"
+          },
+          "expiresAt": 1800000900,
+          "ttlSeconds": 900,
+          "status": "held",
+          "visitReason": "Medication review"
+        }
+      },
+      "result": {
+        "value": {
+          "case": "confirmed",
+          "appointment": {
+            "uid": "appointment-0001",
+            "status": "cancelled",
+            "patientProfileUid": "patient-0001",
+            "doctorUid": "doctor-0001",
+            "appointmentTypeUid": "appointment-type-0002",
+            "start": 1800010800,
+            "end": 1800012600,
+            "estimatedDurationMinutes": 30,
+            "expiresAt": 1800000900,
+            "confirmedAt": 1800000120,
+            "cancelledAt": 1800000500,
+            "cancellationReason": "Cannot make it",
+            "visitReason": "Repeat prescription",
+            "previousAppointmentUid": "appointment-0000"
+          }
+        }
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/scheduling/holds/appointment-0001/confirm": [
+      {
+        "status": 200,
+        "json": {
+          "uid": "appointment-0001",
+          "patient_profile_uid": "patient-0001",
+          "doctor_uid": "doctor-0001",
+          "appointment_type_uid": "appointment-type-0002",
+          "status": "cancelled",
+          "start_date": 1800010800,
+          "end_date": 1800012600,
+          "estimated_duration_minutes": 30,
+          "expires_at": 1800000900,
+          "confirmed_at": 1800000120,
+          "cancelled_at": 1800000500,
+          "cancellation_reason": "Cannot make it",
+          "visit_reason": "Repeat prescription",
+          "previous_meeting_uid": "appointment-0000",
+          "jitsi_room_id": "room-0001",
+          "idempotency_key": "00000000-0000-4000-8000-000000000001",
+          "unrecognised_field": "ignored",
+          "was_expired": true
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/scheduling/holds/appointment-0001/confirm",
+        "bookingToken": true,
+        "headers": {
+          "Idempotency-Key": "<uuid:a>"
+        },
+        "text": ""
+      }
+    ]
+  }
+}

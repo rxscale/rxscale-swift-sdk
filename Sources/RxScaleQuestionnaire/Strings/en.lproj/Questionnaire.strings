@@ -1,0 +1,18 @@
+/* The questionnaire screen. */
+
+"close" = "Close";
+"progress" = "Page %1$ld of %2$ld";
+"loading" = "Loading the questionnaire …";
+"submitting" = "Sending your answers …";
+"sent" = "Your answers were sent";
+"sent_message" = "Thank you.";
+"load_failed" = "The questionnaire could not be loaded";
+"load_failed_network_message" = "Check your connection and try again.";
+"load_failed_message" = "Try again in a moment.";
+"try_again" = "Try again";
+"unavailable" = "This questionnaire is not available";
+"unavailable_message" = "Please try again later.";
+"submit_invalid" = "Some answers were not accepted. Check your answers and send them again.";
+"submit_offline" = "Your answers could not be sent. Check your connection and try again.";
+"submit_failed" = "Your answers could not be sent. Try again in a moment.";
+"submit_too_large" = "The answers are too large to send. Use smaller files and send them again.";

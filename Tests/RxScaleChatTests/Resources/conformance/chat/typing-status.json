@@ -1,0 +1,73 @@
+{
+  "scenario": "typingStatus reads whether the doctor is typing; its first value comes from the first read",
+  "kind": "client",
+  "jwts": {
+    "session": {
+      "exp": 4102444800,
+      "iat": 1800000000,
+      "conversation_uid": "conversation-0001"
+    }
+  },
+  "invites": [
+    {
+      "token": "invite-0001"
+    }
+  ],
+  "steps": [
+    {
+      "call": "typingStatus",
+      "args": {
+        "conversationUid": "conversation-0001"
+      },
+      "result": {
+        "value": true
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/patient/chat/token/redeem": [
+      {
+        "status": 200,
+        "json": {
+          "session_token": "$jwt:session",
+          "conversation_uid": "conversation-0001"
+        }
+      }
+    ],
+    "GET /v1/patient/chat/conversations/conversation-0001/typing": [
+      {
+        "status": 200,
+        "json": {
+          "typing": true,
+          "poll_interval_ms": 1500
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/patient/chat/token/redeem",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "token": "invite-0001"
+        }
+      },
+      {
+        "route": "GET /v1/patient/chat/conversations/conversation-0001/typing",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": "Bearer $jwt:session"
+        },
+        "text": ""
+      }
+    ],
+    "chatTokenProviderCalls": [
+      "conversation-0001"
+    ]
+  }
+}

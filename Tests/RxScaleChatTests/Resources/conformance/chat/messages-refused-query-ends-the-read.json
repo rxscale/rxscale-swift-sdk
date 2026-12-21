@@ -1,0 +1,87 @@
+{
+  "scenario": "a 400 that names a field (the API refused the read's query) is not the API's fixed 400 {\"error\": \"Bad request\"}: it ends messages with validation",
+  "kind": "client",
+  "jwts": {
+    "session": {
+      "exp": 4102444800,
+      "iat": 1800000000,
+      "conversation_uid": "conversation-0001"
+    }
+  },
+  "invites": [
+    {
+      "token": "invite-0001"
+    }
+  ],
+  "steps": [
+    {
+      "call": "messages",
+      "args": {
+        "conversationUid": "conversation-0001"
+      },
+      "result": {
+        "error": {
+          "case": "validation",
+          "fields": {
+            "limit": [
+              "Not a valid integer."
+            ]
+          },
+          "messages": []
+        }
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/patient/chat/token/redeem": [
+      {
+        "status": 200,
+        "json": {
+          "session_token": "$jwt:session",
+          "conversation_uid": "conversation-0001"
+        }
+      }
+    ],
+    "GET /v1/patient/chat/conversations/conversation-0001/messages": [
+      {
+        "status": 400,
+        "json": {
+          "error": {
+            "limit": [
+              "Not a valid integer."
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/patient/chat/token/redeem",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "token": "invite-0001"
+        }
+      },
+      {
+        "route": "GET /v1/patient/chat/conversations/conversation-0001/messages",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": "Bearer $jwt:session"
+        },
+        "query": {
+          "limit": "100"
+        },
+        "text": ""
+      }
+    ],
+    "chatTokenProviderCalls": [
+      "conversation-0001"
+    ]
+  }
+}

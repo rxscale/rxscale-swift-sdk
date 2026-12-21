@@ -1,0 +1,24 @@
+{
+  "scenario": "401 without a code maps to unauthorized with no code",
+  "kind": "error",
+  "responses": [
+    {
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {
+        "error": "Unauthorized"
+      }
+    }
+  ],
+  "expected": {
+    "requests": 1,
+    "result": {
+      "error": {
+        "case": "unauthorized",
+        "code": null
+      }
+    }
+  }
+}

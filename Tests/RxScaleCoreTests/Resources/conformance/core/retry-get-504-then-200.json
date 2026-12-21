@@ -1,0 +1,29 @@
+{
+  "scenario": "GET is retried after 504",
+  "kind": "retry",
+  "responses": [
+    {
+      "status": 504,
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8"
+      },
+      "text": "Gateway Timeout"
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {}
+    }
+  ],
+  "expected": {
+    "requests": 2,
+    "backoff": [
+      0.5
+    ],
+    "result": {
+      "status": 200
+    }
+  }
+}

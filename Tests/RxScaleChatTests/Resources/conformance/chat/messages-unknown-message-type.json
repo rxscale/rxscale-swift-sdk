@@ -1,0 +1,117 @@
+{
+  "scenario": "a message type other than TEXT (here IMAGE) cannot be shown as text: the message comes with an empty body, like one whose text cannot be returned, and the read goes on",
+  "kind": "client",
+  "jwts": {
+    "session": {
+      "exp": 4102444800,
+      "iat": 1800000000,
+      "conversation_uid": "conversation-0001"
+    }
+  },
+  "invites": [
+    {
+      "token": "invite-0001"
+    }
+  ],
+  "steps": [
+    {
+      "call": "messages",
+      "args": {
+        "conversationUid": "conversation-0001"
+      },
+      "result": {
+        "value": [
+          {
+            "uid": "message-0001",
+            "sequenceNumber": 1,
+            "sender": "doctor",
+            "body": "",
+            "isDeleted": false,
+            "createdAt": 1800000060,
+            "clientMessageUuid": null,
+            "delivery": "sent"
+          },
+          {
+            "uid": "message-0002",
+            "sequenceNumber": 2,
+            "sender": "doctor",
+            "body": "Good morning.",
+            "isDeleted": false,
+            "createdAt": 1800000120,
+            "clientMessageUuid": null,
+            "delivery": "sent"
+          }
+        ]
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/patient/chat/token/redeem": [
+      {
+        "status": 200,
+        "json": {
+          "session_token": "$jwt:session",
+          "conversation_uid": "conversation-0001"
+        }
+      }
+    ],
+    "GET /v1/patient/chat/conversations/conversation-0001/messages": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "uid": "message-0001",
+            "conversation_uid": "conversation-0001",
+            "sequence_number": 1,
+            "sender_type": "DOCTOR",
+            "sender_uid": "doctor-0001",
+            "message_type": "IMAGE",
+            "is_deleted": false,
+            "created_at": 1800000060,
+            "body": "https://files.example.com/photo.jpg"
+          },
+          {
+            "uid": "message-0002",
+            "conversation_uid": "conversation-0001",
+            "sequence_number": 2,
+            "sender_type": "DOCTOR",
+            "sender_uid": "doctor-0001",
+            "message_type": "TEXT",
+            "is_deleted": false,
+            "created_at": 1800000120,
+            "body": "Good morning."
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/patient/chat/token/redeem",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "token": "invite-0001"
+        }
+      },
+      {
+        "route": "GET /v1/patient/chat/conversations/conversation-0001/messages",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": "Bearer $jwt:session"
+        },
+        "query": {
+          "limit": "100"
+        },
+        "text": ""
+      }
+    ],
+    "chatTokenProviderCalls": [
+      "conversation-0001"
+    ]
+  }
+}

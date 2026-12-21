@@ -1,0 +1,20 @@
+{
+  "scenario": "a connection that closes before the response maps to network",
+  "kind": "error",
+  "request": {
+    "method": "POST"
+  },
+  "responses": [
+    {
+      "transport": "disconnect"
+    }
+  ],
+  "expected": {
+    "requests": 1,
+    "result": {
+      "error": {
+        "case": "network"
+      }
+    }
+  }
+}

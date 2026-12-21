@@ -1,0 +1,51 @@
+{
+  "scenario": "a PATCH can mail the prescription again, so the HTTP stack does not repeat it: a 502 is the result",
+  "kind": "client",
+  "storefront": {
+    "slug": "example-shop",
+    "publishableKey": "storefront-key-0001"
+  },
+  "steps": [
+    {
+      "call": "setDestinationPharmacyEmail",
+      "args": {
+        "trackingToken": "tracking-token-0001",
+        "email": "new-pharmacy@example.org"
+      },
+      "result": {
+        "error": {
+          "case": "server",
+          "status": 502
+        }
+      }
+    }
+  ],
+  "routes": {
+    "PATCH /v1/storefront/example-shop/requests/tracking-token-0001/destination-pharmacy-email": [
+      {
+        "status": 502,
+        "headers": {
+          "Content-Type": "text/html"
+        },
+        "text": "<html><head><title>502 Bad Gateway</title></head><body>Bad Gateway</body></html>"
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "PATCH /v1/storefront/example-shop/requests/tracking-token-0001/destination-pharmacy-email",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "destination_pharmacy_email": "new-pharmacy@example.org"
+        }
+      }
+    ]
+  }
+}

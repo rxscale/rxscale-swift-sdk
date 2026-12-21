@@ -1,0 +1,21 @@
+{
+  "scenario": "a uid that cannot be one path segment is notFound without a request",
+  "kind": "client",
+  "steps": [
+    {
+      "call": "cancel",
+      "args": {
+        "appointmentUid": "../holds"
+      },
+      "result": {
+        "error": {
+          "case": "notFound"
+        }
+      }
+    }
+  ],
+  "routes": {},
+  "expected": {
+    "requests": []
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "scenario": "a status whose submission time no clock can hold cannot be read: server with the answer's status",
+  "kind": "client",
+  "storefront": {
+    "slug": "example-shop",
+    "publishableKey": "storefront-key-0001"
+  },
+  "steps": [
+    {
+      "call": "status",
+      "args": {
+        "trackingToken": "tracking-token-0001"
+      },
+      "result": {
+        "error": {
+          "case": "server",
+          "status": 200
+        }
+      }
+    }
+  ],
+  "routes": {
+    "GET /v1/storefront/example-shop/requests/tracking-token-0001": [
+      {
+        "status": 200,
+        "json": {
+          "status": "in_review",
+          "submitted_at": 31556889864403200,
+          "destination_pharmacy_email": "pharmacy@example.org",
+          "change": "allowed"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "GET /v1/storefront/example-shop/requests/tracking-token-0001",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null
+        }
+      }
+    ]
+  }
+}

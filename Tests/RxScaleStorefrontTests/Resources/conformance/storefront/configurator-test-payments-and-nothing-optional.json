@@ -1,0 +1,113 @@
+{
+  "scenario": "a storefront in test mode without a theme, support address, continue address, acknowledgments or profile fields; a field this SDK does not know is ignored",
+  "kind": "client",
+  "storefront": {
+    "slug": "example-shop",
+    "publishableKey": "storefront-key-0001"
+  },
+  "steps": [
+    {
+      "call": "configurator",
+      "args": {},
+      "result": {
+        "value": {
+          "slug": "example-shop",
+          "displayName": "Example Shop",
+          "supportEmail": null,
+          "continueUrl": null,
+          "isTestMode": true,
+          "reviewFee": {
+            "amount": 2900,
+            "currency": "EUR"
+          },
+          "questionnaire": {
+            "model": {
+              "pages": [
+                {
+                  "name": "about_you",
+                  "elements": [
+                    {
+                      "type": "text",
+                      "name": "height_cm",
+                      "title": "Your height in cm",
+                      "inputType": "number",
+                      "isRequired": true
+                    },
+                    {
+                      "type": "boolean",
+                      "name": "takes_medication",
+                      "title": "Do you take any medication?"
+                    }
+                  ]
+                }
+              ]
+            },
+            "theme": null
+          },
+          "acknowledgments": [],
+          "profileFields": []
+        }
+      }
+    }
+  ],
+  "routes": {
+    "GET /v1/storefront/example-shop/configurator": [
+      {
+        "status": 200,
+        "json": {
+          "slug": "example-shop",
+          "display_name": "Example Shop",
+          "support_email": null,
+          "continue_url": null,
+          "payment_mode": "test",
+          "review_fee": {
+            "amount": 2900,
+            "currency": "EUR"
+          },
+          "questionnaire": {
+            "model": {
+              "pages": [
+                {
+                  "name": "about_you",
+                  "elements": [
+                    {
+                      "type": "text",
+                      "name": "height_cm",
+                      "title": "Your height in cm",
+                      "inputType": "number",
+                      "isRequired": true
+                    },
+                    {
+                      "type": "boolean",
+                      "name": "takes_medication",
+                      "title": "Do you take any medication?"
+                    }
+                  ]
+                }
+              ]
+            },
+            "theme": null
+          },
+          "acknowledgments": [],
+          "profile_fields": [],
+          "a_field_this_sdk_does_not_know": {
+            "anything": true
+          }
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "GET /v1/storefront/example-shop/configurator",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null
+        }
+      }
+    ]
+  }
+}

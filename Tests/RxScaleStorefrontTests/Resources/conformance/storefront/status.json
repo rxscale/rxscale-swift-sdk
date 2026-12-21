@@ -1,0 +1,290 @@
+{
+  "scenario": "status reads the request by its tracking token and maps each of the eight states",
+  "kind": "client",
+  "storefront": {
+    "slug": "example-shop",
+    "publishableKey": "storefront-key-0001"
+  },
+  "steps": [
+    {
+      "call": "status",
+      "args": {
+        "trackingToken": "tracking-token-0001"
+      },
+      "result": {
+        "value": {
+          "status": "awaitingPayment",
+          "submittedAt": 1800000000,
+          "destination": {
+            "pharmacyEmail": "pharmacy@example.org",
+            "canChange": true
+          }
+        }
+      }
+    },
+    {
+      "call": "status",
+      "args": {
+        "trackingToken": "tracking-token-0001"
+      },
+      "result": {
+        "value": {
+          "status": "paymentFailed",
+          "submittedAt": 1800000000,
+          "destination": {
+            "pharmacyEmail": "pharmacy@example.org",
+            "canChange": true
+          }
+        }
+      }
+    },
+    {
+      "call": "status",
+      "args": {
+        "trackingToken": "tracking-token-0001"
+      },
+      "result": {
+        "value": {
+          "status": "awaitingReview",
+          "submittedAt": 1800000000,
+          "destination": {
+            "pharmacyEmail": "pharmacy@example.org",
+            "canChange": true
+          }
+        }
+      }
+    },
+    {
+      "call": "status",
+      "args": {
+        "trackingToken": "tracking-token-0001"
+      },
+      "result": {
+        "value": {
+          "status": "inReview",
+          "submittedAt": 1800000000,
+          "destination": {
+            "pharmacyEmail": "pharmacy@example.org",
+            "canChange": true
+          }
+        }
+      }
+    },
+    {
+      "call": "status",
+      "args": {
+        "trackingToken": "tracking-token-0001"
+      },
+      "result": {
+        "value": {
+          "status": "signed",
+          "submittedAt": 1800000000,
+          "destination": {
+            "pharmacyEmail": "pharmacy@example.org",
+            "canChange": true
+          }
+        }
+      }
+    },
+    {
+      "call": "status",
+      "args": {
+        "trackingToken": "tracking-token-0001"
+      },
+      "result": {
+        "value": {
+          "status": "declined",
+          "submittedAt": 1800000000,
+          "destination": {
+            "pharmacyEmail": "pharmacy@example.org",
+            "canChange": true
+          }
+        }
+      }
+    },
+    {
+      "call": "status",
+      "args": {
+        "trackingToken": "tracking-token-0001"
+      },
+      "result": {
+        "value": {
+          "status": "refunded",
+          "submittedAt": 1800000000,
+          "destination": {
+            "pharmacyEmail": "pharmacy@example.org",
+            "canChange": true
+          }
+        }
+      }
+    },
+    {
+      "call": "status",
+      "args": {
+        "trackingToken": "tracking-token-0001"
+      },
+      "result": {
+        "value": {
+          "status": "needsAttention",
+          "submittedAt": 1800000000,
+          "destination": {
+            "pharmacyEmail": "pharmacy@example.org",
+            "canChange": true
+          }
+        }
+      }
+    }
+  ],
+  "routes": {
+    "GET /v1/storefront/example-shop/requests/tracking-token-0001": [
+      {
+        "status": 200,
+        "json": {
+          "status": "awaiting_payment",
+          "submitted_at": 1800000000,
+          "destination_pharmacy_email": "pharmacy@example.org",
+          "change": "allowed"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "status": "payment_failed",
+          "submitted_at": 1800000000,
+          "destination_pharmacy_email": "pharmacy@example.org",
+          "change": "allowed"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "status": "awaiting_review",
+          "submitted_at": 1800000000,
+          "destination_pharmacy_email": "pharmacy@example.org",
+          "change": "allowed"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "status": "in_review",
+          "submitted_at": 1800000000,
+          "destination_pharmacy_email": "pharmacy@example.org",
+          "change": "allowed"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "status": "signed",
+          "submitted_at": 1800000000,
+          "destination_pharmacy_email": "pharmacy@example.org",
+          "change": "allowed"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "status": "declined",
+          "submitted_at": 1800000000,
+          "destination_pharmacy_email": "pharmacy@example.org",
+          "change": "allowed"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "status": "refunded",
+          "submitted_at": 1800000000,
+          "destination_pharmacy_email": "pharmacy@example.org",
+          "change": "allowed"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "status": "needs_attention",
+          "submitted_at": 1800000000,
+          "destination_pharmacy_email": "pharmacy@example.org",
+          "change": "allowed"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "GET /v1/storefront/example-shop/requests/tracking-token-0001",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null
+        }
+      },
+      {
+        "route": "GET /v1/storefront/example-shop/requests/tracking-token-0001",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null
+        }
+      },
+      {
+        "route": "GET /v1/storefront/example-shop/requests/tracking-token-0001",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null
+        }
+      },
+      {
+        "route": "GET /v1/storefront/example-shop/requests/tracking-token-0001",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null
+        }
+      },
+      {
+        "route": "GET /v1/storefront/example-shop/requests/tracking-token-0001",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null
+        }
+      },
+      {
+        "route": "GET /v1/storefront/example-shop/requests/tracking-token-0001",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null
+        }
+      },
+      {
+        "route": "GET /v1/storefront/example-shop/requests/tracking-token-0001",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null
+        }
+      },
+      {
+        "route": "GET /v1/storefront/example-shop/requests/tracking-token-0001",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null
+        }
+      }
+    ]
+  }
+}

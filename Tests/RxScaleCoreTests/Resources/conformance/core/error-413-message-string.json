@@ -1,0 +1,27 @@
+{
+  "scenario": "a 4xx without its own case (413) maps like a 400",
+  "kind": "error",
+  "responses": [
+    {
+      "status": 413,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {
+        "error": "Request body too large"
+      }
+    }
+  ],
+  "expected": {
+    "requests": 1,
+    "result": {
+      "error": {
+        "case": "validation",
+        "fields": {},
+        "messages": [
+          "Request body too large"
+        ]
+      }
+    }
+  }
+}

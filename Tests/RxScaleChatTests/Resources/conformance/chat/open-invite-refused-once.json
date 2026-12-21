@@ -1,0 +1,89 @@
+{
+  "scenario": "an invite the API refuses (400 Invalid token) is followed by one more invite from the provider, which opens the chat",
+  "kind": "client",
+  "jwts": {
+    "session": {
+      "exp": 4102444800,
+      "iat": 1800000000,
+      "conversation_uid": "conversation-0001"
+    }
+  },
+  "invites": [
+    {
+      "token": "invite-0001"
+    },
+    {
+      "token": "invite-0002"
+    }
+  ],
+  "steps": [
+    {
+      "call": "open",
+      "args": {
+        "conversationUid": "conversation-0001"
+      },
+      "result": {
+        "value": {
+          "conversationUid": "conversation-0001",
+          "expiresAt": 4102444800
+        }
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/patient/chat/token/redeem": [
+      {
+        "status": 400,
+        "json": {
+          "error": "Invalid token"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "session_token": "$jwt:session",
+          "conversation_uid": "conversation-0001"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/patient/chat/token/redeem",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "token": "invite-0001"
+        }
+      },
+      {
+        "route": "POST /v1/patient/chat/token/redeem",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "token": "invite-0002"
+        }
+      }
+    ],
+    "chatTokenProviderCalls": [
+      "conversation-0001",
+      "conversation-0001"
+    ],
+    "events": [
+      {
+        "name": "chat_invite_refused",
+        "level": "warning",
+        "attributes": {
+          "attempt": "1"
+        }
+      }
+    ]
+  }
+}

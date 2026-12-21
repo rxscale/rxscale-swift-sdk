@@ -1,0 +1,22 @@
+{
+  "scenario": "PATCH is never retried",
+  "kind": "retry",
+  "request": {
+    "method": "PATCH"
+  },
+  "responses": [
+    {
+      "status": 503
+    }
+  ],
+  "expected": {
+    "requests": 1,
+    "backoff": [],
+    "result": {
+      "error": {
+        "case": "server",
+        "status": 503
+      }
+    }
+  }
+}

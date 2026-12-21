@@ -1,0 +1,27 @@
+{
+  "scenario": "GET fails with network after two retries of an I/O failure",
+  "kind": "retry",
+  "responses": [
+    {
+      "transport": "disconnect"
+    },
+    {
+      "transport": "disconnect"
+    },
+    {
+      "transport": "disconnect"
+    }
+  ],
+  "expected": {
+    "requests": 3,
+    "backoff": [
+      0.5,
+      1.0
+    ],
+    "result": {
+      "error": {
+        "case": "network"
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "scenario": "403 with code and description maps to unauthorized with the code",
+  "kind": "error",
+  "responses": [
+    {
+      "status": 403,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {
+        "code": "insufficient_scope",
+        "description": "The token does not allow this request."
+      }
+    }
+  ],
+  "expected": {
+    "requests": 1,
+    "result": {
+      "error": {
+        "case": "unauthorized",
+        "code": "insufficient_scope"
+      }
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "scenario": "medicine lines go in the order given; an unset dosage, single dose or daily dose is left out; empty acknowledgments and profile fields are still sent",
+  "kind": "client",
+  "storefront": {
+    "slug": "example-shop",
+    "publishableKey": "storefront-key-0001"
+  },
+  "steps": [
+    {
+      "call": "submitRequest",
+      "args": {
+        "request": {
+          "verificationToken": "verification-token-0001",
+          "questionnaireAnswers": {
+            "height_cm": 172,
+            "takes_medication": false
+          },
+          "pharmacyEmail": "pharmacy@example.org",
+          "deliveryAddress": {
+            "firstName": "Example",
+            "lastName": "Patient",
+            "street": "street-placeholder",
+            "houseNumber": "1",
+            "zipCode": "00000",
+            "city": "city-placeholder",
+            "country": "DE"
+          },
+          "lines": [
+            {
+              "medicationText": "Example Medicine A",
+              "quantity": 20,
+              "unit": "g",
+              "dosage": null,
+              "singleDose": null,
+              "dailyDose": null
+            },
+            {
+              "medicationText": "Example Medicine B",
+              "quantity": 2,
+              "unit": "Packung",
+              "dosage": "One tablet in the morning",
+              "singleDose": "1 tablet",
+              "dailyDose": "1 tablet"
+            }
+          ],
+          "acceptedTextUids": [],
+          "profileFields": {}
+        }
+      },
+      "result": {
+        "value": {
+          "checkoutUrl": "https://payments.example.com/checkout/0001",
+          "trackingToken": "tracking-token-0001"
+        }
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/storefront/example-shop/requests": [
+      {
+        "status": 201,
+        "json": {
+          "status": "awaiting_payment",
+          "checkout_url": "https://payments.example.com/checkout/0001",
+          "tracking_token": "tracking-token-0001"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/storefront/example-shop/requests",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "verification_token": "verification-token-0001",
+          "questionnaire_answers": {
+            "height_cm": 172,
+            "takes_medication": false
+          },
+          "pharmacy_email": "pharmacy@example.org",
+          "delivery_address": {
+            "first_name": "Example",
+            "last_name": "Patient",
+            "street": "street-placeholder",
+            "house_number": "1",
+            "zip_code": "00000",
+            "city": "city-placeholder",
+            "country": "DE"
+          },
+          "lines": [
+            {
+              "medication_text": "Example Medicine A",
+              "quantity": 20,
+              "unit": "g"
+            },
+            {
+              "medication_text": "Example Medicine B",
+              "quantity": 2,
+              "unit": "Packung",
+              "dosage": "One tablet in the morning",
+              "single_dose": "1 tablet",
+              "daily_dose": "1 tablet"
+            }
+          ],
+          "accepted_text_uids": [],
+          "profile_fields": {}
+        }
+      }
+    ]
+  }
+}

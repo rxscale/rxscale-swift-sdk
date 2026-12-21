@@ -1,0 +1,58 @@
+{
+  "scenario": "appointment types are listed for a shop without a booking token",
+  "kind": "client",
+  "steps": [
+    {
+      "call": "appointmentTypes",
+      "args": {
+        "shopUid": "shop-0001"
+      },
+      "result": {
+        "value": [
+          {
+            "uid": "appointment-type-0001",
+            "name": "Video consultation",
+            "durationMinutes": 15
+          },
+          {
+            "uid": "appointment-type-0002",
+            "name": "Follow-up call",
+            "durationMinutes": 30
+          }
+        ]
+      }
+    }
+  ],
+  "routes": {
+    "GET /v1/scheduling/appointment-types": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "uid": "appointment-type-0001",
+              "name": "Video consultation",
+              "duration_minutes": 15
+            },
+            {
+              "uid": "appointment-type-0002",
+              "name": "Follow-up call",
+              "duration_minutes": 30
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "GET /v1/scheduling/appointment-types",
+        "bookingToken": false,
+        "query": {
+          "shop_uid": "shop-0001"
+        }
+      }
+    ]
+  }
+}

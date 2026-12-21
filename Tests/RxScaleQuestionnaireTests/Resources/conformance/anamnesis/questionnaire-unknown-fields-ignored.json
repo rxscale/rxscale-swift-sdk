@@ -1,0 +1,144 @@
+{
+  "scenario": "fields the SDK does not know are ignored",
+  "kind": "client",
+  "steps": [
+    {
+      "call": "questionnaire",
+      "args": {
+        "id": "questionnaire-0001"
+      },
+      "result": {
+        "value": {
+          "model": {
+            "title": "Example questionnaire",
+            "pages": [
+              {
+                "name": "about-you",
+                "elements": [
+                  {
+                    "type": "text",
+                    "name": "height_cm",
+                    "title": "Your height in cm",
+                    "inputType": "number",
+                    "isRequired": true
+                  },
+                  {
+                    "type": "boolean",
+                    "name": "takes_medication",
+                    "title": "Do you take any medication?"
+                  }
+                ]
+              },
+              {
+                "name": "treatment",
+                "elements": [
+                  {
+                    "type": "productdropdown",
+                    "name": "product",
+                    "title": "Which product would you like?"
+                  },
+                  {
+                    "type": "file",
+                    "name": "photo",
+                    "title": "A photo of the affected area"
+                  },
+                  {
+                    "type": "signaturepad",
+                    "name": "signature",
+                    "title": "Your signature"
+                  }
+                ]
+              }
+            ]
+          },
+          "theme": {
+            "themeName": "default",
+            "colorPalette": "light",
+            "isPanelless": false,
+            "cssVariables": {
+              "--sjs-primary-backcolor": "#19b394"
+            }
+          },
+          "type": "DIRECT_TO_CART",
+          "identifier": "example-questionnaire",
+          "version": "3"
+        }
+      }
+    }
+  ],
+  "routes": {
+    "GET /v4/anamnesis/questionnaires/questionnaire-0001": [
+      {
+        "status": 200,
+        "json": {
+          "model": {
+            "title": "Example questionnaire",
+            "pages": [
+              {
+                "name": "about-you",
+                "elements": [
+                  {
+                    "type": "text",
+                    "name": "height_cm",
+                    "title": "Your height in cm",
+                    "inputType": "number",
+                    "isRequired": true
+                  },
+                  {
+                    "type": "boolean",
+                    "name": "takes_medication",
+                    "title": "Do you take any medication?"
+                  }
+                ]
+              },
+              {
+                "name": "treatment",
+                "elements": [
+                  {
+                    "type": "productdropdown",
+                    "name": "product",
+                    "title": "Which product would you like?"
+                  },
+                  {
+                    "type": "file",
+                    "name": "photo",
+                    "title": "A photo of the affected area"
+                  },
+                  {
+                    "type": "signaturepad",
+                    "name": "signature",
+                    "title": "Your signature"
+                  }
+                ]
+              }
+            ]
+          },
+          "theme": {
+            "themeName": "default",
+            "colorPalette": "light",
+            "isPanelless": false,
+            "cssVariables": {
+              "--sjs-primary-backcolor": "#19b394"
+            }
+          },
+          "type": "DIRECT_TO_CART",
+          "identifier": "example-questionnaire",
+          "version": "3",
+          "unrecognised_field": "ignored"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "GET /v4/anamnesis/questionnaires/questionnaire-0001",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": null,
+          "Idempotency-Key": null
+        }
+      }
+    ]
+  }
+}

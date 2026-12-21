@@ -1,0 +1,42 @@
+{
+  "scenario": "a cancel sends the reason in the body with the booking token",
+  "kind": "client",
+  "steps": [
+    {
+      "call": "cancel",
+      "args": {
+        "appointmentUid": "appointment-0001",
+        "reason": "Cannot make it"
+      },
+      "result": {
+        "value": null
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/scheduling/appointments/appointment-0001/cancel": [
+      {
+        "status": 200,
+        "json": {
+          "appointment_uid": "appointment-0001",
+          "status": "cancelled"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/scheduling/appointments/appointment-0001/cancel",
+        "bookingToken": true,
+        "headers": {
+          "Idempotency-Key": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "reason": "Cannot make it"
+        }
+      }
+    ]
+  }
+}

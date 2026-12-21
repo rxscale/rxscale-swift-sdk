@@ -1,0 +1,31 @@
+{
+  "scenario": "POST with an Idempotency-Key header is retried after 504",
+  "kind": "retry",
+  "request": {
+    "method": "POST",
+    "headers": {
+      "Idempotency-Key": "key-0001"
+    }
+  },
+  "responses": [
+    {
+      "status": 504
+    },
+    {
+      "status": 201,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {}
+    }
+  ],
+  "expected": {
+    "requests": 2,
+    "backoff": [
+      0.5
+    ],
+    "result": {
+      "status": 201
+    }
+  }
+}

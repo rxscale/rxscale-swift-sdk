@@ -1,0 +1,156 @@
+{
+  "scenario": "medicine quantities over the storefront's limit are refused with a field error per line, the limit and the cart: validation with dotted fields, and no tracking token is kept",
+  "kind": "client",
+  "storefront": {
+    "slug": "example-shop",
+    "publishableKey": "storefront-key-0001"
+  },
+  "steps": [
+    {
+      "call": "submitRequest",
+      "args": {
+        "request": {
+          "verificationToken": "verification-token-0001",
+          "questionnaireAnswers": {
+            "height_cm": 172,
+            "takes_medication": false
+          },
+          "pharmacyEmail": "pharmacy@example.org",
+          "deliveryAddress": {
+            "firstName": "Example",
+            "lastName": "Patient",
+            "street": "street-placeholder",
+            "houseNumber": "1",
+            "zipCode": "00000",
+            "city": "city-placeholder",
+            "country": "DE"
+          },
+          "lines": [
+            {
+              "medicationText": "Example Medicine A",
+              "quantity": 60,
+              "unit": "g",
+              "dosage": null,
+              "singleDose": null,
+              "dailyDose": null
+            },
+            {
+              "medicationText": "Example Medicine B",
+              "quantity": 50,
+              "unit": "g",
+              "dosage": "One tablet in the morning",
+              "singleDose": "1 tablet",
+              "dailyDose": "1 tablet"
+            }
+          ],
+          "acceptedTextUids": [],
+          "profileFields": {}
+        }
+      },
+      "result": {
+        "error": {
+          "case": "validation",
+          "fields": {
+            "cart_quantity": [
+              "max_order_quantity_exceeded"
+            ],
+            "max_grams": [
+              "100"
+            ],
+            "lines.0.quantity": [
+              "max_order_quantity_exceeded"
+            ],
+            "lines.1.quantity": [
+              "max_order_quantity_exceeded"
+            ]
+          },
+          "messages": []
+        }
+      }
+    },
+    {
+      "call": "savedTrackingToken",
+      "args": {},
+      "result": {
+        "value": null
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/storefront/example-shop/requests": [
+      {
+        "status": 400,
+        "json": {
+          "error": {
+            "cart_quantity": [
+              "max_order_quantity_exceeded"
+            ],
+            "max_grams": [
+              "100"
+            ],
+            "lines": {
+              "0": {
+                "quantity": [
+                  "max_order_quantity_exceeded"
+                ]
+              },
+              "1": {
+                "quantity": [
+                  "max_order_quantity_exceeded"
+                ]
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/storefront/example-shop/requests",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "verification_token": "verification-token-0001",
+          "questionnaire_answers": {
+            "height_cm": 172,
+            "takes_medication": false
+          },
+          "pharmacy_email": "pharmacy@example.org",
+          "delivery_address": {
+            "first_name": "Example",
+            "last_name": "Patient",
+            "street": "street-placeholder",
+            "house_number": "1",
+            "zip_code": "00000",
+            "city": "city-placeholder",
+            "country": "DE"
+          },
+          "lines": [
+            {
+              "medication_text": "Example Medicine A",
+              "quantity": 60,
+              "unit": "g"
+            },
+            {
+              "medication_text": "Example Medicine B",
+              "quantity": 50,
+              "unit": "g",
+              "dosage": "One tablet in the morning",
+              "single_dose": "1 tablet",
+              "daily_dose": "1 tablet"
+            }
+          ],
+          "accepted_text_uids": [],
+          "profile_fields": {}
+        }
+      }
+    ]
+  }
+}

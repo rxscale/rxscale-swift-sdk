@@ -1,0 +1,39 @@
+{
+  "scenario": "400 with a map of field errors maps to validation with those fields and no messages",
+  "kind": "error",
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {
+        "error": {
+          "email": [
+            "Not a valid email address."
+          ],
+          "date_of_birth": [
+            "Missing data for required field."
+          ]
+        }
+      }
+    }
+  ],
+  "expected": {
+    "requests": 1,
+    "result": {
+      "error": {
+        "case": "validation",
+        "fields": {
+          "email": [
+            "Not a valid email address."
+          ],
+          "date_of_birth": [
+            "Missing data for required field."
+          ]
+        },
+        "messages": []
+      }
+    }
+  }
+}

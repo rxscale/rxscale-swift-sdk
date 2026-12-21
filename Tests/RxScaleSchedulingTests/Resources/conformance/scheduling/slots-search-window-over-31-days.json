@@ -1,0 +1,32 @@
+{
+  "scenario": "a window one second longer than 31 days is refused without a request",
+  "kind": "client",
+  "steps": [
+    {
+      "call": "searchSlots",
+      "args": {
+        "query": {
+          "shopUid": "shop-0001",
+          "appointmentTypeUid": "appointment-type-0001",
+          "from": 1800000000,
+          "to": 1802678401
+        }
+      },
+      "result": {
+        "error": {
+          "case": "validation",
+          "fields": {
+            "to": [
+              "Slot search window cannot exceed 31 days."
+            ]
+          },
+          "messages": []
+        }
+      }
+    }
+  ],
+  "routes": {},
+  "expected": {
+    "requests": []
+  }
+}

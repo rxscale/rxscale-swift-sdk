@@ -1,0 +1,29 @@
+{
+  "scenario": "a chat token provider that throws is tokenProvider, and nothing is sent",
+  "kind": "client",
+  "invites": [
+    {
+      "fails": true
+    }
+  ],
+  "steps": [
+    {
+      "call": "open",
+      "args": {
+        "conversationUid": "conversation-0001"
+      },
+      "result": {
+        "error": {
+          "case": "tokenProvider"
+        }
+      }
+    }
+  ],
+  "routes": {},
+  "expected": {
+    "requests": [],
+    "chatTokenProviderCalls": [
+      "conversation-0001"
+    ]
+  }
+}

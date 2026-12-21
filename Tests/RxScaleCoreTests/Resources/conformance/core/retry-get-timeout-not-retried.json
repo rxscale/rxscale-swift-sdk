@@ -1,0 +1,18 @@
+{
+  "scenario": "a timeout is not retried",
+  "kind": "retry",
+  "responses": [
+    {
+      "transport": "timeout"
+    }
+  ],
+  "expected": {
+    "requests": 1,
+    "backoff": [],
+    "result": {
+      "error": {
+        "case": "timeout"
+      }
+    }
+  }
+}

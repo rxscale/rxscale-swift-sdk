@@ -1,0 +1,38 @@
+{
+  "scenario": "a cancel without a reason sends an empty object",
+  "kind": "client",
+  "steps": [
+    {
+      "call": "cancel",
+      "args": {
+        "appointmentUid": "appointment-0001"
+      },
+      "result": {
+        "value": null
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/scheduling/appointments/appointment-0001/cancel": [
+      {
+        "status": 200,
+        "json": {
+          "appointment_uid": "appointment-0001",
+          "status": "cancelled"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/scheduling/appointments/appointment-0001/cancel",
+        "bookingToken": true,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "json": {}
+      }
+    ]
+  }
+}

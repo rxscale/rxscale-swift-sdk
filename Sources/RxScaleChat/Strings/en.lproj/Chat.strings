@@ -1,0 +1,32 @@
+/* The chat screen. */
+
+"title" = "Messages";
+"loading" = "Loading the conversation…";
+"empty" = "No messages yet. Write to your doctor here.";
+"offline" = "You are offline";
+"offline_message" = "Connect to the internet. The conversation loads as soon as you are back online.";
+"load_failed" = "The conversation could not be loaded";
+"load_failed_message" = "Try again in a moment.";
+"unavailable" = "This chat is not available";
+"unavailable_message" = "Please contact your practice.";
+"unauthorized" = "Your access to this chat has ended";
+"unauthorized_message" = "Try again to open the chat once more.";
+"try_again" = "Try again";
+"reconnecting" = "Connection problem. Trying again…";
+"typing" = "Your doctor is typing…";
+"input_label" = "Message";
+"send" = "Send";
+"too_long" = "This message is too long to send.";
+"sending" = "Sending…";
+"not_sent" = "Not sent";
+"send_again" = "Send again";
+"deleted" = "This message was deleted.";
+"text_unavailable" = "This message cannot be shown.";
+"today" = "Today";
+"yesterday" = "Yesterday";
+"sender_patient" = "You";
+"sender_doctor" = "Your doctor";
+/* Names neither the doctor nor a brand: a sender this SDK version does not know. */
+"sender_other" = "Message";
+/* What VoiceOver reads for one message: who wrote it, when (or that it is being sent or was not sent), and its text. */
+"message_description" = "%1$@, %2$@: %3$@";

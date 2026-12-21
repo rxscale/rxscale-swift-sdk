@@ -1,0 +1,24 @@
+{
+  "scenario": "HEAD is retried after 502",
+  "kind": "retry",
+  "request": {
+    "method": "HEAD"
+  },
+  "responses": [
+    {
+      "status": 502
+    },
+    {
+      "status": 200
+    }
+  ],
+  "expected": {
+    "requests": 2,
+    "backoff": [
+      0.5
+    ],
+    "result": {
+      "status": 200
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "scenario": "a 200 whose body does not have the documented shape is a server failure",
+  "kind": "client",
+  "steps": [
+    {
+      "call": "appointmentTypes",
+      "args": {
+        "shopUid": "shop-0001"
+      },
+      "result": {
+        "error": {
+          "case": "server",
+          "status": 200
+        }
+      }
+    }
+  ],
+  "routes": {
+    "GET /v1/scheduling/appointment-types": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "uid": "appointment-type-0001"
+          }
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "GET /v1/scheduling/appointment-types",
+        "bookingToken": false,
+        "query": {
+          "shop_uid": "shop-0001"
+        }
+      }
+    ]
+  }
+}

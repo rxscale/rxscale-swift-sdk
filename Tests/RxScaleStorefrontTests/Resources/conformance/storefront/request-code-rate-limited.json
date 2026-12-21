@@ -1,0 +1,51 @@
+{
+  "scenario": "too many code requests from one device answer 429 as an HTML page without Retry-After: rateLimited",
+  "kind": "client",
+  "storefront": {
+    "slug": "example-shop",
+    "publishableKey": "storefront-key-0001"
+  },
+  "steps": [
+    {
+      "call": "requestCode",
+      "args": {
+        "email": "patient@example.com"
+      },
+      "result": {
+        "error": {
+          "case": "rateLimited",
+          "retryAfter": null
+        }
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/storefront/example-shop/verifications": [
+      {
+        "status": 429,
+        "headers": {
+          "Content-Type": "text/html; charset=utf-8"
+        },
+        "text": "<!doctype html>\n<html lang=en>\n<title>429 Too Many Requests</title>\n<h1>Too Many Requests</h1>\n<p>3 per 1 minute</p>\n"
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/storefront/example-shop/verifications",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "email": "patient@example.com",
+          "method": "code"
+        }
+      }
+    ]
+  }
+}

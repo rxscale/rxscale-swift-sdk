@@ -1,0 +1,23 @@
+{
+  "scenario": "429 with an HTML body maps to rateLimited with the Retry-After seconds",
+  "kind": "error",
+  "responses": [
+    {
+      "status": 429,
+      "headers": {
+        "Content-Type": "text/html; charset=utf-8",
+        "Retry-After": "30"
+      },
+      "text": "<!doctype html><html><head><title>429 Too Many Requests</title></head><body><h1>Too Many Requests</h1></body></html>"
+    }
+  ],
+  "expected": {
+    "requests": 1,
+    "result": {
+      "error": {
+        "case": "rateLimited",
+        "retryAfter": 30
+      }
+    }
+  }
+}

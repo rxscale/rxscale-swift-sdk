@@ -1,0 +1,45 @@
+{
+  "scenario": "400 with nested field errors flattens the field path with dots",
+  "kind": "error",
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {
+        "error": {
+          "address": {
+            "postal_code": [
+              "Not a valid postal code."
+            ]
+          },
+          "items": {
+            "0": {
+              "quantity": [
+                "Must be greater than 0."
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "expected": {
+    "requests": 1,
+    "result": {
+      "error": {
+        "case": "validation",
+        "fields": {
+          "address.postal_code": [
+            "Not a valid postal code."
+          ],
+          "items.0.quantity": [
+            "Must be greater than 0."
+          ]
+        },
+        "messages": []
+      }
+    }
+  }
+}

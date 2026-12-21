@@ -1,0 +1,70 @@
+{
+  "scenario": "a text that is empty or only white space is refused with the API's own rule, without a request",
+  "kind": "client",
+  "invites": [
+    {
+      "token": "invite-0001"
+    }
+  ],
+  "steps": [
+    {
+      "call": "send",
+      "args": {
+        "conversationUid": "conversation-0001",
+        "text": " \n\t "
+      },
+      "result": {
+        "error": {
+          "case": "validation",
+          "fields": {
+            "body": [
+              "Length must be between 1 and 8192."
+            ]
+          },
+          "messages": []
+        }
+      }
+    },
+    {
+      "call": "send",
+      "args": {
+        "conversationUid": "conversation-0001",
+        "text": ""
+      },
+      "result": {
+        "error": {
+          "case": "validation",
+          "fields": {
+            "body": [
+              "Length must be between 1 and 8192."
+            ]
+          },
+          "messages": []
+        }
+      }
+    },
+    {
+      "call": "send",
+      "args": {
+        "conversationUid": "conversation-0001",
+        "text": "\u001c\u001d\u001e\u001f\u0085\u00a0\u1680\u2007\u2028\u2029\u202f\u205f\u3000"
+      },
+      "result": {
+        "error": {
+          "case": "validation",
+          "fields": {
+            "body": [
+              "Length must be between 1 and 8192."
+            ]
+          },
+          "messages": []
+        }
+      }
+    }
+  ],
+  "routes": {},
+  "expected": {
+    "requests": [],
+    "chatTokenProviderCalls": []
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "scenario": "confirm sends the address and the code as text, keeping its leading zero, and returns the verification token",
+  "kind": "client",
+  "storefront": {
+    "slug": "example-shop",
+    "publishableKey": "storefront-key-0001"
+  },
+  "steps": [
+    {
+      "call": "confirm",
+      "args": {
+        "email": "patient@example.com",
+        "code": "042137"
+      },
+      "result": {
+        "value": "verification-token-0001"
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/storefront/example-shop/verifications/confirm": [
+      {
+        "status": 200,
+        "json": {
+          "status": "verified",
+          "email": "patient@example.com",
+          "verification_token": "verification-token-0001"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/storefront/example-shop/verifications/confirm",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "email": "patient@example.com",
+          "code": "042137"
+        }
+      }
+    ]
+  }
+}

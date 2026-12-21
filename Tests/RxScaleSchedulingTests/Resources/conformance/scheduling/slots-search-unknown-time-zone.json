@@ -1,0 +1,61 @@
+{
+  "scenario": "the server's field error for an unknown time zone is a validation error on that field",
+  "kind": "client",
+  "steps": [
+    {
+      "call": "searchSlots",
+      "args": {
+        "query": {
+          "shopUid": "shop-0001",
+          "appointmentTypeUid": "appointment-type-0001",
+          "from": 1800000000,
+          "to": 1800086400,
+          "timeZone": "Mars/Olympus"
+        }
+      },
+      "result": {
+        "error": {
+          "case": "validation",
+          "fields": {
+            "timezone": [
+              "Unknown IANA timezone."
+            ]
+          },
+          "messages": []
+        }
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/scheduling/slots/search": [
+      {
+        "status": 400,
+        "json": {
+          "error": {
+            "timezone": [
+              "Unknown IANA timezone."
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/scheduling/slots/search",
+        "bookingToken": false,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "shop_uid": "shop-0001",
+          "appointment_type_uid": "appointment-type-0001",
+          "from": 1800000000,
+          "to": 1800086400,
+          "timezone": "Mars/Olympus"
+        }
+      }
+    ]
+  }
+}

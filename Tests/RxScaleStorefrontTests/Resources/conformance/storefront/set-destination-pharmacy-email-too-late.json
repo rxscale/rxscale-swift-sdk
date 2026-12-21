@@ -1,0 +1,53 @@
+{
+  "scenario": "once the pharmacy's download link has expired the address stays: validation with the server's message",
+  "kind": "client",
+  "storefront": {
+    "slug": "example-shop",
+    "publishableKey": "storefront-key-0001"
+  },
+  "steps": [
+    {
+      "call": "setDestinationPharmacyEmail",
+      "args": {
+        "trackingToken": "tracking-token-0001",
+        "email": "new-pharmacy@example.org"
+      },
+      "result": {
+        "error": {
+          "case": "validation",
+          "fields": {},
+          "messages": [
+            "This address can no longer be changed. The prescription download link has expired."
+          ]
+        }
+      }
+    }
+  ],
+  "routes": {
+    "PATCH /v1/storefront/example-shop/requests/tracking-token-0001/destination-pharmacy-email": [
+      {
+        "status": 400,
+        "json": {
+          "error": "This address can no longer be changed. The prescription download link has expired."
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "PATCH /v1/storefront/example-shop/requests/tracking-token-0001/destination-pharmacy-email",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "destination_pharmacy_email": "new-pharmacy@example.org"
+        }
+      }
+    ]
+  }
+}

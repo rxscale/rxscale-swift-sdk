@@ -1,0 +1,51 @@
+{
+  "scenario": "setDestinationPharmacyEmail sends the new address with PATCH and returns the address the request now has",
+  "kind": "client",
+  "storefront": {
+    "slug": "example-shop",
+    "publishableKey": "storefront-key-0001"
+  },
+  "steps": [
+    {
+      "call": "setDestinationPharmacyEmail",
+      "args": {
+        "trackingToken": "tracking-token-0001",
+        "email": "new-pharmacy@example.org"
+      },
+      "result": {
+        "value": {
+          "pharmacyEmail": "new-pharmacy@example.org",
+          "canChange": true
+        }
+      }
+    }
+  ],
+  "routes": {
+    "PATCH /v1/storefront/example-shop/requests/tracking-token-0001/destination-pharmacy-email": [
+      {
+        "status": 200,
+        "json": {
+          "destination_pharmacy_email": "new-pharmacy@example.org",
+          "change": "allowed"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "PATCH /v1/storefront/example-shop/requests/tracking-token-0001/destination-pharmacy-email",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "destination_pharmacy_email": "new-pharmacy@example.org"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "scenario": "the products of an unknown questionnaire answer 404: notFound",
+  "kind": "client",
+  "steps": [
+    {
+      "call": "products",
+      "args": {
+        "questionnaireId": "questionnaire-0001"
+      },
+      "result": {
+        "error": {
+          "case": "notFound"
+        }
+      }
+    }
+  ],
+  "routes": {
+    "GET /v4/anamnesis/questionnaires/questionnaire-0001/products": [
+      {
+        "status": 404,
+        "json": {
+          "error": "Resource not found"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "GET /v4/anamnesis/questionnaires/questionnaire-0001/products",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": null,
+          "Idempotency-Key": null
+        }
+      }
+    ]
+  }
+}

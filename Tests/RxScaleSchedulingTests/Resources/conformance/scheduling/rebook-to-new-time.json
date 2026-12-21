@@ -1,0 +1,42 @@
+{
+  "scenario": "a rebook sends the new start with an Idempotency-Key and returns the new appointment's uid",
+  "kind": "client",
+  "steps": [
+    {
+      "call": "rebook",
+      "args": {
+        "appointmentUid": "appointment-0001",
+        "newStartDate": 1800090000
+      },
+      "result": {
+        "value": "appointment-0002"
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/scheduling/appointments/appointment-0001/rebook": [
+      {
+        "status": 201,
+        "json": {
+          "appointment_uid": "appointment-0002",
+          "status": "confirmed"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/scheduling/appointments/appointment-0001/rebook",
+        "bookingToken": true,
+        "headers": {
+          "Idempotency-Key": "<uuid:a>",
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "new_start_date": 1800090000
+        }
+      }
+    ]
+  }
+}

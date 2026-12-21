@@ -1,0 +1,42 @@
+{
+  "scenario": "a retry after 502 sends the same cached token: a 5xx does not refresh it",
+  "kind": "token",
+  "tokens": [
+    {
+      "expiresIn": 600
+    },
+    {
+      "expiresIn": 600
+    }
+  ],
+  "responses": [
+    {
+      "status": 502,
+      "headers": {
+        "Content-Type": "text/html"
+      },
+      "text": "<html><body>502 Bad Gateway</body></html>"
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {}
+    }
+  ],
+  "expected": {
+    "requests": 2,
+    "backoff": [
+      0.5
+    ],
+    "providerCalls": 1,
+    "sentTokens": [
+      0,
+      0
+    ],
+    "result": {
+      "status": 200
+    }
+  }
+}

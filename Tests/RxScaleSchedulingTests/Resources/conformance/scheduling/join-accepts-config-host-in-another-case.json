@@ -1,0 +1,82 @@
+{
+  "scenario": "a configured host that differs from the token's only in case is the token's host: it is used as configured, after one read and without an event",
+  "kind": "client",
+  "jwts": {
+    "video": {
+      "sub": "meet.example.com",
+      "room": "room-0001",
+      "exp": 1800010800
+    }
+  },
+  "steps": [
+    {
+      "call": "join",
+      "args": {
+        "appointmentUid": "appointment-0001"
+      },
+      "result": {
+        "value": {
+          "roomName": "room-0001",
+          "token": "$jwt:video",
+          "expiresAt": 1800010800,
+          "serverUrl": "https://MEET.example.com",
+          "displayTitle": "Example Clinic"
+        }
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/scheduling/appointments/appointment-0001/join": [
+      {
+        "status": 200,
+        "json": {
+          "room_name": "room-0001",
+          "token": "$jwt:video",
+          "expires_at": 1800010800
+        }
+      }
+    ],
+    "GET /v1/patient/sdk-config": [
+      {
+        "status": 200,
+        "headers": {
+          "Cache-Control": "no-store"
+        },
+        "json": {
+          "video": {
+            "provider": "jitsi",
+            "server_url": "https://MEET.example.com"
+          }
+        }
+      }
+    ],
+    "GET /v1/patient/meeting-rooms/room-0001/display-title": [
+      {
+        "status": 200,
+        "json": {
+          "display_title": "Example Clinic"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/scheduling/appointments/appointment-0001/join",
+        "bookingToken": true,
+        "headers": {
+          "Idempotency-Key": null
+        },
+        "text": ""
+      },
+      {
+        "route": "GET /v1/patient/sdk-config",
+        "bookingToken": false
+      },
+      {
+        "route": "GET /v1/patient/meeting-rooms/room-0001/display-title",
+        "bookingToken": false
+      }
+    ]
+  }
+}

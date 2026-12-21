@@ -1,0 +1,25 @@
+{
+  "scenario": "401 with code and description maps to unauthorized with the code",
+  "kind": "error",
+  "responses": [
+    {
+      "status": 401,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {
+        "code": "invalid_token",
+        "description": "The token is invalid."
+      }
+    }
+  ],
+  "expected": {
+    "requests": 1,
+    "result": {
+      "error": {
+        "case": "unauthorized",
+        "code": "invalid_token"
+      }
+    }
+  }
+}

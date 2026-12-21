@@ -1,0 +1,24 @@
+{
+  "scenario": "500 maps to server with the status",
+  "kind": "error",
+  "responses": [
+    {
+      "status": 500,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {
+        "error": "Internal server error"
+      }
+    }
+  ],
+  "expected": {
+    "requests": 1,
+    "result": {
+      "error": {
+        "case": "server",
+        "status": 500
+      }
+    }
+  }
+}

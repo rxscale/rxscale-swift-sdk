@@ -1,0 +1,29 @@
+{
+  "scenario": "GET is retried after 502 and returns the second response",
+  "kind": "retry",
+  "responses": [
+    {
+      "status": 502,
+      "headers": {
+        "Content-Type": "text/html; charset=utf-8"
+      },
+      "text": "<html><head><title>502 Bad Gateway</title></head><body>Bad Gateway</body></html>"
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {}
+    }
+  ],
+  "expected": {
+    "requests": 2,
+    "backoff": [
+      0.5
+    ],
+    "result": {
+      "status": 200
+    }
+  }
+}

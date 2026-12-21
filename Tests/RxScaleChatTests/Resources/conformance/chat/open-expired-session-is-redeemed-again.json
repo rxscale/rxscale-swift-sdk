@@ -1,0 +1,111 @@
+{
+  "scenario": "a session whose exp is less than 30 s away is not used for a request: the provider is asked for a new invite first",
+  "kind": "client",
+  "jwts": {
+    "expired": {
+      "exp": 1700000000,
+      "iat": 1699395200,
+      "conversation_uid": "conversation-0001"
+    },
+    "session": {
+      "exp": 4102444800,
+      "iat": 1800000000,
+      "conversation_uid": "conversation-0001"
+    }
+  },
+  "invites": [
+    {
+      "token": "invite-0001"
+    },
+    {
+      "token": "invite-0002"
+    }
+  ],
+  "steps": [
+    {
+      "call": "open",
+      "args": {
+        "conversationUid": "conversation-0001"
+      },
+      "result": {
+        "value": {
+          "conversationUid": "conversation-0001",
+          "expiresAt": 1700000000
+        }
+      }
+    },
+    {
+      "call": "typing",
+      "args": {
+        "conversationUid": "conversation-0001"
+      },
+      "result": {
+        "value": null
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/patient/chat/token/redeem": [
+      {
+        "status": 200,
+        "json": {
+          "session_token": "$jwt:expired",
+          "conversation_uid": "conversation-0001"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "session_token": "$jwt:session",
+          "conversation_uid": "conversation-0001"
+        }
+      }
+    ],
+    "POST /v1/patient/chat/conversations/conversation-0001/typing": [
+      {
+        "status": 200,
+        "json": {
+          "ok": true
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/patient/chat/token/redeem",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "token": "invite-0001"
+        }
+      },
+      {
+        "route": "POST /v1/patient/chat/token/redeem",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "token": "invite-0002"
+        }
+      },
+      {
+        "route": "POST /v1/patient/chat/conversations/conversation-0001/typing",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": "Bearer $jwt:session"
+        },
+        "text": ""
+      }
+    ],
+    "chatTokenProviderCalls": [
+      "conversation-0001",
+      "conversation-0001"
+    ]
+  }
+}

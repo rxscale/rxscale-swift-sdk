@@ -1,0 +1,54 @@
+{
+  "scenario": "a code older than 15 minutes gets the same 400 as a wrong one",
+  "kind": "client",
+  "storefront": {
+    "slug": "example-shop",
+    "publishableKey": "storefront-key-0001"
+  },
+  "steps": [
+    {
+      "call": "confirm",
+      "args": {
+        "email": "patient@example.com",
+        "code": "042137"
+      },
+      "result": {
+        "error": {
+          "case": "validation",
+          "fields": {},
+          "messages": [
+            "Invalid or expired code"
+          ]
+        }
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/storefront/example-shop/verifications/confirm": [
+      {
+        "status": 400,
+        "json": {
+          "error": "Invalid or expired code"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/storefront/example-shop/verifications/confirm",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "email": "patient@example.com",
+          "code": "042137"
+        }
+      }
+    ]
+  }
+}

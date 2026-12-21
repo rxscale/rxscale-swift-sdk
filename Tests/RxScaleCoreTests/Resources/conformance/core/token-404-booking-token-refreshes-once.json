@@ -1,0 +1,45 @@
+{
+  "scenario": "a 404 on a booking-token request fetches a fresh token and retries once, without waiting, also for a POST with no Idempotency-Key",
+  "kind": "token",
+  "request": {
+    "method": "POST"
+  },
+  "tokens": [
+    {
+      "expiresIn": 600
+    },
+    {
+      "expiresIn": 600
+    }
+  ],
+  "responses": [
+    {
+      "status": 404,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {
+        "error": "Resource not found"
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {}
+    }
+  ],
+  "expected": {
+    "requests": 2,
+    "backoff": [],
+    "providerCalls": 2,
+    "sentTokens": [
+      0,
+      1
+    ],
+    "result": {
+      "status": 200
+    }
+  }
+}

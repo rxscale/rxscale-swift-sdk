@@ -1,0 +1,36 @@
+{
+  "scenario": "a sequence number below 1 cannot move the marker: nothing is sent and no session is opened",
+  "kind": "client",
+  "invites": [
+    {
+      "token": "invite-0001"
+    }
+  ],
+  "steps": [
+    {
+      "call": "markRead",
+      "args": {
+        "conversationUid": "conversation-0001",
+        "upTo": 0
+      },
+      "result": {
+        "value": null
+      }
+    },
+    {
+      "call": "markRead",
+      "args": {
+        "conversationUid": "conversation-0001",
+        "upTo": -3
+      },
+      "result": {
+        "value": null
+      }
+    }
+  ],
+  "routes": {},
+  "expected": {
+    "requests": [],
+    "chatTokenProviderCalls": []
+  }
+}

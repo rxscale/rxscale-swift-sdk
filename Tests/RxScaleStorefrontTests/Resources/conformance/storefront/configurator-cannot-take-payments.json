@@ -1,0 +1,46 @@
+{
+  "scenario": "a storefront that cannot take payments answers 422 with one fixed text: validation with that message",
+  "kind": "client",
+  "storefront": {
+    "slug": "example-shop",
+    "publishableKey": "storefront-key-0001"
+  },
+  "steps": [
+    {
+      "call": "configurator",
+      "args": {},
+      "result": {
+        "error": {
+          "case": "validation",
+          "fields": {},
+          "messages": [
+            "This storefront cannot take payments right now"
+          ]
+        }
+      }
+    }
+  ],
+  "routes": {
+    "GET /v1/storefront/example-shop/configurator": [
+      {
+        "status": 422,
+        "json": {
+          "error": "This storefront cannot take payments right now"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "GET /v1/storefront/example-shop/configurator",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null
+        }
+      }
+    ]
+  }
+}

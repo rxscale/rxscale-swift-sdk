@@ -1,0 +1,96 @@
+{
+  "scenario": "a storefront that cannot take payments refuses the request with its fixed text: validation with that message",
+  "kind": "client",
+  "storefront": {
+    "slug": "example-shop",
+    "publishableKey": "storefront-key-0001"
+  },
+  "steps": [
+    {
+      "call": "submitRequest",
+      "args": {
+        "request": {
+          "verificationToken": "verification-token-0001",
+          "questionnaireAnswers": {
+            "height_cm": 172,
+            "takes_medication": false
+          },
+          "pharmacyEmail": "pharmacy@example.org",
+          "deliveryAddress": {
+            "firstName": "Example",
+            "lastName": "Patient",
+            "street": "street-placeholder",
+            "houseNumber": "1",
+            "zipCode": "00000",
+            "city": "city-placeholder",
+            "country": "DE"
+          },
+          "lines": [],
+          "acceptedTextUids": [
+            "acknowledgment-text-0001"
+          ],
+          "profileFields": {
+            "insurance_company": "Example Insurance"
+          }
+        }
+      },
+      "result": {
+        "error": {
+          "case": "validation",
+          "fields": {},
+          "messages": [
+            "This storefront cannot take payments right now"
+          ]
+        }
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/storefront/example-shop/requests": [
+      {
+        "status": 422,
+        "json": {
+          "error": "This storefront cannot take payments right now"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/storefront/example-shop/requests",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "verification_token": "verification-token-0001",
+          "questionnaire_answers": {
+            "height_cm": 172,
+            "takes_medication": false
+          },
+          "pharmacy_email": "pharmacy@example.org",
+          "delivery_address": {
+            "first_name": "Example",
+            "last_name": "Patient",
+            "street": "street-placeholder",
+            "house_number": "1",
+            "zip_code": "00000",
+            "city": "city-placeholder",
+            "country": "DE"
+          },
+          "lines": [],
+          "accepted_text_uids": [
+            "acknowledgment-text-0001"
+          ],
+          "profile_fields": {
+            "insurance_company": "Example Insurance"
+          }
+        }
+      }
+    ]
+  }
+}

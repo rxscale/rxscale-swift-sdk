@@ -1,0 +1,21 @@
+{
+  "scenario": "POST without an Idempotency-Key header is not retried after an I/O failure",
+  "kind": "retry",
+  "request": {
+    "method": "POST"
+  },
+  "responses": [
+    {
+      "transport": "disconnect"
+    }
+  ],
+  "expected": {
+    "requests": 1,
+    "backoff": [],
+    "result": {
+      "error": {
+        "case": "network"
+      }
+    }
+  }
+}

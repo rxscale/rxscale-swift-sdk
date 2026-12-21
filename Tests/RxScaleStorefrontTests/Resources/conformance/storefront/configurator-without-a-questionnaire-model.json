@@ -1,0 +1,83 @@
+{
+  "scenario": "a configurator whose questionnaire has no model cannot be shown: server with the answer's status",
+  "kind": "client",
+  "storefront": {
+    "slug": "example-shop",
+    "publishableKey": "storefront-key-0001"
+  },
+  "steps": [
+    {
+      "call": "configurator",
+      "args": {},
+      "result": {
+        "error": {
+          "case": "server",
+          "status": 200
+        }
+      }
+    }
+  ],
+  "routes": {
+    "GET /v1/storefront/example-shop/configurator": [
+      {
+        "status": 200,
+        "json": {
+          "slug": "example-shop",
+          "display_name": "Example Shop",
+          "support_email": "support@example.com",
+          "continue_url": "https://shop.example.com/after-payment",
+          "payment_mode": "live",
+          "review_fee": {
+            "amount": 2900,
+            "currency": "EUR"
+          },
+          "questionnaire": {
+            "model": null,
+            "theme": null
+          },
+          "acknowledgments": [
+            {
+              "acknowledgment_key": "review_not_prescription",
+              "is_required": true,
+              "acknowledgment_text_uid": "acknowledgment-text-0001",
+              "version": 3,
+              "body": "You pay for a doctor's review. The doctor may decline the request."
+            },
+            {
+              "acknowledgment_key": "product_news",
+              "is_required": false,
+              "acknowledgment_text_uid": "acknowledgment-text-0002",
+              "version": 1,
+              "body": "Send me news about Example Shop."
+            }
+          ],
+          "profile_fields": [
+            {
+              "field_key": "date_of_birth",
+              "field_name": "Date of birth",
+              "field_type": "date_of_birth"
+            },
+            {
+              "field_key": "insurance_company",
+              "field_name": "Health insurance",
+              "field_type": "string"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "GET /v1/storefront/example-shop/configurator",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null
+        }
+      }
+    ]
+  }
+}

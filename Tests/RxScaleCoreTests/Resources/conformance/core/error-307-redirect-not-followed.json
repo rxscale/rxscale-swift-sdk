@@ -1,0 +1,21 @@
+{
+  "scenario": "a redirect is not followed and maps to server with the 3xx status",
+  "kind": "error",
+  "responses": [
+    {
+      "status": 307,
+      "headers": {
+        "Location": "/v1/redirected"
+      }
+    }
+  ],
+  "expected": {
+    "requests": 1,
+    "result": {
+      "error": {
+        "case": "server",
+        "status": 307
+      }
+    }
+  }
+}

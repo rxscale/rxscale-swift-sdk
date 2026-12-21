@@ -1,0 +1,52 @@
+{
+  "scenario": "a confirm answer without a verification token cannot be used: server with the answer's status",
+  "kind": "client",
+  "storefront": {
+    "slug": "example-shop",
+    "publishableKey": "storefront-key-0001"
+  },
+  "steps": [
+    {
+      "call": "confirm",
+      "args": {
+        "email": "patient@example.com",
+        "code": "042137"
+      },
+      "result": {
+        "error": {
+          "case": "server",
+          "status": 200
+        }
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/storefront/example-shop/verifications/confirm": [
+      {
+        "status": 200,
+        "json": {
+          "status": "verified",
+          "email": "patient@example.com"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/storefront/example-shop/verifications/confirm",
+        "bookingToken": false,
+        "headers": {
+          "X-Storefront-Key": "storefront-key-0001",
+          "Authorization": null,
+          "Idempotency-Key": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "email": "patient@example.com",
+          "code": "042137"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "scenario": "a second 404 after a booking-token refresh is notFound",
+  "kind": "token",
+  "request": {
+    "method": "POST"
+  },
+  "tokens": [
+    {
+      "expiresIn": 600
+    },
+    {
+      "expiresIn": 600
+    }
+  ],
+  "responses": [
+    {
+      "status": 404,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {
+        "error": "Resource not found"
+      }
+    },
+    {
+      "status": 404,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {
+        "error": "Resource not found"
+      }
+    }
+  ],
+  "expected": {
+    "requests": 2,
+    "backoff": [],
+    "providerCalls": 2,
+    "sentTokens": [
+      0,
+      1
+    ],
+    "result": {
+      "error": {
+        "case": "notFound"
+      }
+    }
+  }
+}

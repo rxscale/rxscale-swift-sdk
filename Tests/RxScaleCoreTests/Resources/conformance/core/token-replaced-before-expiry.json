@@ -1,0 +1,41 @@
+{
+  "scenario": "a token with 20 s left is replaced before the next request",
+  "kind": "token",
+  "calls": 2,
+  "tokens": [
+    {
+      "expiresIn": 20
+    },
+    {
+      "expiresIn": 20
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {}
+    },
+    {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {}
+    }
+  ],
+  "expected": {
+    "requests": 2,
+    "backoff": [],
+    "providerCalls": 2,
+    "sentTokens": [
+      0,
+      1
+    ],
+    "result": {
+      "status": 200
+    }
+  }
+}

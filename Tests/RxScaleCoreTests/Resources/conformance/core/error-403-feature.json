@@ -1,0 +1,25 @@
+{
+  "scenario": "403 with a feature key maps to featureUnavailable with that feature",
+  "kind": "error",
+  "responses": [
+    {
+      "status": 403,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {
+        "error": "Feature not available in your plan",
+        "feature": "chat"
+      }
+    }
+  ],
+  "expected": {
+    "requests": 1,
+    "result": {
+      "error": {
+        "case": "featureUnavailable",
+        "feature": "chat"
+      }
+    }
+  }
+}

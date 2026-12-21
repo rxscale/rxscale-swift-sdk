@@ -1,0 +1,123 @@
+{
+  "scenario": "the read marker never moves backwards: a sequence number at or below the last one sent is not sent",
+  "kind": "client",
+  "jwts": {
+    "session": {
+      "exp": 4102444800,
+      "iat": 1800000000,
+      "conversation_uid": "conversation-0001"
+    }
+  },
+  "invites": [
+    {
+      "token": "invite-0001"
+    }
+  ],
+  "steps": [
+    {
+      "call": "markRead",
+      "args": {
+        "conversationUid": "conversation-0001",
+        "upTo": 4
+      },
+      "result": {
+        "value": null
+      }
+    },
+    {
+      "call": "markRead",
+      "args": {
+        "conversationUid": "conversation-0001",
+        "upTo": 2
+      },
+      "result": {
+        "value": null
+      }
+    },
+    {
+      "call": "markRead",
+      "args": {
+        "conversationUid": "conversation-0001",
+        "upTo": 4
+      },
+      "result": {
+        "value": null
+      }
+    },
+    {
+      "call": "markRead",
+      "args": {
+        "conversationUid": "conversation-0001",
+        "upTo": 6
+      },
+      "result": {
+        "value": null
+      }
+    }
+  ],
+  "routes": {
+    "POST /v1/patient/chat/token/redeem": [
+      {
+        "status": 200,
+        "json": {
+          "session_token": "$jwt:session",
+          "conversation_uid": "conversation-0001"
+        }
+      }
+    ],
+    "POST /v1/patient/chat/conversations/conversation-0001/read": [
+      {
+        "status": 200,
+        "json": {
+          "ok": true
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "ok": true
+        }
+      }
+    ]
+  },
+  "expected": {
+    "requests": [
+      {
+        "route": "POST /v1/patient/chat/token/redeem",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": null,
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "token": "invite-0001"
+        }
+      },
+      {
+        "route": "POST /v1/patient/chat/conversations/conversation-0001/read",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": "Bearer $jwt:session",
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "up_to_sequence": 4
+        }
+      },
+      {
+        "route": "POST /v1/patient/chat/conversations/conversation-0001/read",
+        "bookingToken": false,
+        "headers": {
+          "Authorization": "Bearer $jwt:session",
+          "Content-Type": "application/json"
+        },
+        "json": {
+          "up_to_sequence": 6
+        }
+      }
+    ],
+    "chatTokenProviderCalls": [
+      "conversation-0001"
+    ]
+  }
+}
